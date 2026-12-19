@@ -3,80 +3,100 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Merry Christmas, Hannah</title>
 <style>
-body{margin:0;font-family:Georgia,serif;background:#0f2e1f;color:#f5ead6;text-align:center}
-header{padding:3rem 1rem 1rem}
-h1{font-size:2.2rem;margin:0}
-p{opacity:.85}
-main{columns:2;column-gap:.5rem;padding:.5rem;max-width:900px;margin:auto}
-@media(min-width:700px){main{columns:3}}
-img{width:100%;margin-bottom:.5rem;border-radius:10px;display:block}
-footer{padding:2rem 1rem 3rem;font-size:1.1rem}
+body{margin:0;font-family:Georgia,serif;background:#0f2e1f;color:#f5ead6;overflow:hidden}
+#bar{position:fixed;top:0;left:0;height:4px;background:#d4af37;transition:width .3s;z-index:2}
+#stage{height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1rem;box-sizing:border-box}
+h1{font-size:1.8rem;margin:0;text-align:center}
+img{max-width:100%;max-height:72dvh;border-radius:12px;object-fit:contain}
+#count{opacity:.8}
+button{font:inherit;background:#d4af37;color:#0f2e1f;border:0;border-radius:999px;padding:.6rem 1.4rem;cursor:pointer}
+nav{display:flex;gap:1rem;align-items:center}
 </style>
-<header><h1>Merry Christmas, Hannah</h1><p>Our 2026, in pictures.</p></header>
-<main>
-<img src="photos/IMG_5925.jpg" loading="lazy" alt="">
-<img src="photos/IMG_4170.jpg" loading="lazy" alt="">
-<img src="photos/IMG_5930.jpg" loading="lazy" alt="">
-<img src="photos/IMG_5938.jpg" loading="lazy" alt="">
-<img src="photos/IMG_5958.jpg" loading="lazy" alt="">
-<img src="photos/IMG_5187.jpg" loading="lazy" alt="">
-<img src="photos/IMG_5994.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6011.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6068.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6072.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6078.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6081.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6095.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6101.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6106.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6120.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6123.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6125.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6126.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6132.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6133.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6151.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6171.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6182.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6191.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6203.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6205.jpg" loading="lazy" alt="">
-<img src="photos/79641979036__FCE0149E-1AC0-47A2-96F3-882DA9F3D0BF.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6209.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6228.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6229.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6238.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6244.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6258.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6289.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6297.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6338.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6404.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6428.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6450.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6534.jpg" loading="lazy" alt="">
-<img src="photos/image000000.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6556.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6581.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6643.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6652.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6699.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6705.jpg" loading="lazy" alt="">
-<img src="photos/IMG_3976.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6732.jpg" loading="lazy" alt="">
-<img src="photos/IMG_2703.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6791.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6802.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6825.jpg" loading="lazy" alt="">
-<img src="photos/IMG_2931.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6836.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6850.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6861.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6875.jpg" loading="lazy" alt="">
-<img src="photos/IMG_3606.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6895.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6918.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6930.jpg" loading="lazy" alt="">
-<img src="photos/IMG_6933.jpg" loading="lazy" alt="">
-</main>
-<footer>Love, Nikita</footer>
+<div id="bar"></div>
+<div id="stage">
+<h1 id="title">Merry Christmas, Hannah</h1>
+<img id="photo" alt="">
+<div id="count"></div>
+<nav><button onclick="move(-1)">Back</button><button onclick="move(1)">Next</button></nav>
+</div>
+<script>
+const photos=["photos/79641979036__FCE0149E-1AC0-47A2-96F3-882DA9F3D0BF.jpg",
+"photos/image000000.jpg",
+"photos/IMG_2703.jpg",
+"photos/IMG_2931.jpg",
+"photos/IMG_3606.jpg",
+"photos/IMG_3976.jpg",
+"photos/IMG_4170.jpg",
+"photos/IMG_5187.jpg",
+"photos/IMG_5925.jpg",
+"photos/IMG_5930.jpg",
+"photos/IMG_5938.jpg",
+"photos/IMG_5958.jpg",
+"photos/IMG_5994.jpg",
+"photos/IMG_6011.jpg",
+"photos/IMG_6068.jpg",
+"photos/IMG_6072.jpg",
+"photos/IMG_6078.jpg",
+"photos/IMG_6081.jpg",
+"photos/IMG_6095.jpg",
+"photos/IMG_6101.jpg",
+"photos/IMG_6106.jpg",
+"photos/IMG_6120.jpg",
+"photos/IMG_6123.jpg",
+"photos/IMG_6125.jpg",
+"photos/IMG_6126.jpg",
+"photos/IMG_6132.jpg",
+"photos/IMG_6133.jpg",
+"photos/IMG_6151.jpg",
+"photos/IMG_6171.jpg",
+"photos/IMG_6182.jpg",
+"photos/IMG_6191.jpg",
+"photos/IMG_6203.jpg",
+"photos/IMG_6205.jpg",
+"photos/IMG_6209.jpg",
+"photos/IMG_6228.jpg",
+"photos/IMG_6229.jpg",
+"photos/IMG_6238.jpg",
+"photos/IMG_6244.jpg",
+"photos/IMG_6258.jpg",
+"photos/IMG_6289.jpg",
+"photos/IMG_6297.jpg",
+"photos/IMG_6338.jpg",
+"photos/IMG_6404.jpg",
+"photos/IMG_6428.jpg",
+"photos/IMG_6450.jpg",
+"photos/IMG_6534.jpg",
+"photos/IMG_6556.jpg",
+"photos/IMG_6581.jpg",
+"photos/IMG_6643.jpg",
+"photos/IMG_6652.jpg",
+"photos/IMG_6699.jpg",
+"photos/IMG_6705.jpg",
+"photos/IMG_6732.jpg",
+"photos/IMG_6791.jpg",
+"photos/IMG_6802.jpg",
+"photos/IMG_6825.jpg",
+"photos/IMG_6836.jpg",
+"photos/IMG_6850.jpg",
+"photos/IMG_6861.jpg",
+"photos/IMG_6875.jpg",
+"photos/IMG_6895.jpg",
+"photos/IMG_6918.jpg",
+"photos/IMG_6930.jpg",
+"photos/IMG_6933.jpg"];
+let i=-1;
+const img=document.getElementById("photo"),count=document.getElementById("count"),bar=document.getElementById("bar"),title=document.getElementById("title");
+function show(){
+  if(i<0){img.style.display="none";count.textContent="Our 2026, in pictures. Tap Next.";bar.style.width="0";return;}
+  if(i>=photos.length){img.style.display="none";title.textContent="Love, Nikita";count.textContent="Merry Christmas";bar.style.width="100%";return;}
+  title.textContent="Merry Christmas, Hannah";img.style.display="block";img.src=photos[i];
+  count.textContent=(i+1)+" / "+photos.length;bar.style.width=((i+1)/photos.length*100)+"%";
+  if(i+1<photos.length)new Image().src=photos[i+1];
+}
+function move(d){i=Math.max(-1,Math.min(photos.length,i+d));show();}
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1);});
+let x=null;
+addEventListener("touchstart",e=>x=e.touches[0].clientX);
+addEventListener("touchend",e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>40)move(dx<0?1:-1);x=null;});
+show();
+</script>
