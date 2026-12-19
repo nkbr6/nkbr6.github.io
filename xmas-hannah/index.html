@@ -10,6 +10,10 @@ body{margin:0;font-family:Georgia,serif;background:radial-gradient(ellipse at to
 h1{font-size:1.8rem;color:#f5d67b;text-shadow:0 0 18px rgba(212,175,55,.5);margin:0;text-align:center}
 #framewrap{position:relative;display:inline-flex;align-items:center;justify-content:center;max-width:96vw;height:70dvh}
 #photo{max-width:min(92vw,860px);max-height:70dvh;border-radius:12px;object-fit:contain;display:block}
+.deco{position:absolute;z-index:4;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));animation:bob 2.6s ease-in-out infinite alternate}
+.ball{position:absolute;width:30px;height:30px;border-radius:50%;z-index:4;pointer-events:none;box-shadow:0 4px 10px rgba(0,0,0,.5),inset -4px -6px 10px rgba(0,0,0,.35);animation:bob 2.2s ease-in-out infinite alternate}
+.ball::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:10px;height:8px;background:#d4af37;border-radius:2px}
+@keyframes bob{from{margin-top:0}to{margin-top:-7px}}
 #garland{position:absolute;inset:-14px;pointer-events:none;border-radius:18px;
 background:
  radial-gradient(circle at 10% 0,#e74c3c 0 7px,transparent 8px),
@@ -36,7 +40,19 @@ nav{display:flex;gap:1rem;align-items:center;position:relative;z-index:3}
 <div id="bar"></div><canvas id="snow"></canvas>
 <div id="stage">
 <h1 id="title">Merry Christmas, Hannah</h1>
-<div id="framewrap"><div id="garland"></div><img id="photo" alt=""></div>
+<div id="framewrap"><div id="garland"></div>
+<div class="deco" style="top:-34px;left:-18px;font-size:3rem">🎅</div>
+<div class="deco" style="top:-30px;right:-14px;font-size:2.6rem">🦌</div>
+<div class="deco" style="bottom:-28px;left:-16px;font-size:2.6rem">🎁</div>
+<div class="deco" style="bottom:-30px;right:-12px;font-size:2.4rem">🎄</div>
+<div class="deco" style="top:38%;left:-30px;font-size:2rem;transform:rotate(-18deg)">🍬</div>
+<div class="deco" style="top:55%;right:-30px;font-size:2rem;transform:rotate(18deg)">🍬</div>
+<div class="deco" style="top:-26px;left:44%;font-size:2rem">⭐</div>
+<div class="deco" style="bottom:-24px;left:46%;font-size:1.8rem">🔔</div>
+<div class="ball" style="top:-16px;left:18%;background:radial-gradient(circle at 35% 30%,#ff9a9a,#c0392b)"></div>
+<div class="ball" style="top:-14px;right:20%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d4af37)"></div>
+<div class="ball" style="bottom:-16px;left:26%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d4af37)"></div>
+<div class="ball" style="bottom:-14px;right:28%;background:radial-gradient(circle at 35% 30%,#ff9a9a,#c0392b)"></div><img id="photo" alt=""></div>
 <div id="count"></div>
 <nav><button onclick="move(-1)">Back</button><button onclick="move(1)">Next</button></nav>
 </div>
@@ -109,9 +125,9 @@ let i=-1;
 const img=document.getElementById("photo"),count=document.getElementById("count"),bar=document.getElementById("bar"),title=document.getElementById("title");
 const fmt=d=>new Date(d+"T12:00").toLocaleDateString("en-CA",{month:"long",day:"numeric"});
 function show(){
-  if(i<0){img.style.display="none";document.getElementById("garland").style.display="none";document.getElementById("framewrap").style.height="auto";count.textContent="Our 2026, in pictures. Tap Next.";bar.style.width="0";return;}
-  if(i>=photos.length){img.style.display="none";document.getElementById("garland").style.display="none";document.getElementById("framewrap").style.height="auto";title.textContent="Love, Nikita";count.textContent="Merry Christmas";bar.style.width="100%";return;}
-  title.textContent="Merry Christmas, Hannah";img.style.display="block";document.getElementById("garland").style.display="block";document.getElementById("framewrap").style.height="70dvh";img.src=photos[i].src;img.style.transform=photos[i].rotate?`rotate(${photos[i].rotate}deg)`:"";
+  if(i<0){img.style.display="none";document.getElementById("framewrap").style.height="auto";document.querySelectorAll(".deco,.ball,#garland").forEach(e=>e.style.display="none");count.textContent="Our 2026, in pictures. Tap Next.";bar.style.width="0";return;}
+  if(i>=photos.length){img.style.display="none";document.getElementById("framewrap").style.height="auto";document.querySelectorAll(".deco,.ball,#garland").forEach(e=>e.style.display="none");title.textContent="Love, Nikita";count.textContent="Merry Christmas";bar.style.width="100%";return;}
+  title.textContent="Merry Christmas, Hannah";img.style.display="block";document.querySelectorAll(".deco,.ball,#garland").forEach(e=>e.style.display="block");document.getElementById("framewrap").style.height="70dvh";img.src=photos[i].src;img.style.transform=photos[i].rotate?`rotate(${photos[i].rotate}deg)`:"";
   count.textContent=fmt(photos[i].date)+" · "+(i+1)+" / "+photos.length;bar.style.width=((i+1)/photos.length*100)+"%";
   if(i+1<photos.length)new Image().src=photos[i+1].src;
 }
