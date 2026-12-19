@@ -52,7 +52,8 @@ def thumb_name(photo, taken):
 
 def write_contact_sheet(thumbs_dir, entries):
     cells = "\n".join(
-        f'<figure><img src="{html.escape(e["thumb"])}" loading="lazy">'
+        f'<figure data-name="{html.escape(e["filename"])}" onclick="toggle(this)">'
+        f'<img src="{html.escape(e["thumb"])}" loading="lazy">'
         f"<figcaption>{html.escape(e['date'])} · {html.escape(e['filename'])}</figcaption></figure>"
         for e in entries
     )
@@ -62,13 +63,33 @@ def write_contact_sheet(thumbs_dir, entries):
 <style>
 body{{font-family:system-ui;margin:1rem;background:#111;color:#eee}}
 main{{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem}}
-figure{{margin:0}} img{{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}}
+figure{{margin:0;cursor:pointer;border:3px solid transparent;border-radius:10px;padding:2px}}
+figure.picked{{border-color:#4ade80;background:#14532d}}
+img{{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}}
+header{{position:sticky;top:0;background:#111;padding:.6rem 0;display:flex;gap:1rem;align-items:center}}
+button{{font-size:1rem;padding:.4rem .9rem;border-radius:8px;border:0;cursor:pointer}}
 figcaption{{font-size:.8rem;opacity:.75;margin-top:.25rem;word-break:break-all}}
 </style>
-<h1>{len(entries)} photos from {YEAR}</h1>
+<header><h1 style="margin:0">{len(entries)} photos from {YEAR}</h1>
+<span id="count">0 picked</span>
+<button onclick="copyPicks()">Copy picks</button>
+<button onclick="downloadPicks()">Download picks.json</button></header>
+<p>Tap photos to pick them for the card.</p>
 <main>
 {cells}
 </main>
+<script>
+const picked=new Set(JSON.parse(localStorage.getItem("picks")||"[]"));
+function paint(){{document.querySelectorAll("figure").forEach(f=>f.classList.toggle("picked",picked.has(f.dataset.name)));
+document.getElementById("count").textContent=picked.size+" picked";
+localStorage.setItem("picks",JSON.stringify([...picked]));}}
+function toggle(f){{picked.has(f.dataset.name)?picked.delete(f.dataset.name):picked.add(f.dataset.name);paint();}}
+function copyPicks(){{navigator.clipboard.writeText([...picked].join("\n"));}}
+function downloadPicks(){{const a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([JSON.stringify([...picked],null,2)],{{type:"application/json"}}));
+a.download="picks.json";a.click();}}
+paint();
+</script>
 """
     (thumbs_dir / "index.html").write_text(page, encoding="utf-8")
 
