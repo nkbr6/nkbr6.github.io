@@ -8,7 +8,7 @@ Run locally (password stays on this machine):
     python3 fetch.py
 
 Writes thumbs/ (gitignored): one thumbnail per 2026 photo, index.json,
-Picker page is picker.html beside this file. Read-only against iCloud.
+Picker page is picker/index.html (temp, removable). Read-only against iCloud.
 Full-size downloads happen later, for the picks only.
 """
 
@@ -102,7 +102,7 @@ def main():
 
     entries.sort(key=lambda e: (e["date"], e["filename"]))
     (thumbs / "index.json").write_text(json.dumps(entries, indent=2), encoding="utf-8")
-    print(f"\n{len(entries)} thumbnails from {YEAR}. Open picker.html and pick.")
+    print(f"\n{len(entries)} thumbnails from {YEAR}. Open picker/index.html (serve xmas-hannah/ over http) and pick.")
 
 
 if __name__ == "__main__":
