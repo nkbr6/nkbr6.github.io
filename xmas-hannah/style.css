@@ -85,6 +85,13 @@ h1 {
   transition: transform var(--slide) ease;
 }
 
+#decor {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
 #garland {
   position: absolute;
   inset: -14px;
