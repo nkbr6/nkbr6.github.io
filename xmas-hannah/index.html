@@ -35,7 +35,7 @@ background:
  radial-gradient(circle at 90% 100%,#f5d67b 0 6px,transparent 7px),
  repeating-linear-gradient(45deg,#0f3d24 0 10px,#1a6b3c 10px 20px,#14532d 20px 30px);
 padding:14px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-#auto{position:absolute;top:.6rem;right:.8rem;z-index:6;display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;font-size:1.05rem;color:#f5ead6}
+#auto{position:absolute;top:-2.1rem;right:0;z-index:6;display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;font-size:1.05rem;color:#f5ead6}
 #auto input{display:none}
 #auto .track{display:inline-block;vertical-align:middle;width:40px;height:23px;border-radius:999px;background:rgba(255,255,255,.25);position:relative;transition:background .25s;flex:none}
 #auto .thumb{position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:#f5ead6;transition:left .25s}
@@ -46,9 +46,9 @@ button{font:inherit;background:#d4af37;color:#0f2e1f;border:0;border-radius:999p
 nav{display:flex;gap:1rem;align-items:center;position:relative;z-index:3}
 </style>
 <div id="bar"></div><canvas id="snow"></canvas>
-<div id="stage"><label id="auto" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleAuto()"><span class="track"><span class="thumb"></span></span></label>
+<div id="stage">
 <h1 id="title">Merry Christmas, Hannah</h1>
-<div id="framewrap"><div id="garland"></div><div id="decor"></div>
+<div id="framewrap"><label id="auto" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleAuto()"><span class="track"><span class="thumb"></span></span> autoplay</label><div id="garland"></div><div id="decor"></div>
 <script>
 (function(){
 const wrap=document.getElementById("framewrap"),box=document.getElementById("decor");
