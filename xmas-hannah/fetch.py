@@ -29,11 +29,14 @@ def is_wanted(photo, year=YEAR):
 
 
 def save_download(download, dest):
+    if download is None:
+        return False
     if isinstance(download, (bytes, bytearray)):
         dest.write_bytes(download)
     else:
         with open(dest, "wb") as f:
             shutil.copyfileobj(download.raw, f)
+    return dest.exists() and dest.stat().st_size > 0
 
 
 def thumb_name(photo, taken):
@@ -56,8 +59,15 @@ def main():
             n += 1
         used.add(name)
         dest = thumbs / name
-        if not dest.exists():
-            save_download(photo.download("thumb"), dest)
+        if not dest.exists() or dest.stat().st_size == 0:
+            try:
+                ok = save_download(photo.download("thumb"), dest)
+            except Exception as e:
+                print("skip", photo.filename, e)
+                continue
+            if not ok:
+                print("skip", photo.filename, "no thumb")
+                continue
         entries.append({"thumb": name, "filename": photo.filename, "date": f"{taken:%Y-%m-%d}"})
         print(len(entries), name)
 
