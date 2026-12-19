@@ -42,17 +42,17 @@ background:
  radial-gradient(circle at 92% 96%,#c0392b 0 10px,transparent 11px),
  repeating-linear-gradient(45deg,#14532d 0 16px,#1a6b3c 16px 32px);
 padding:14px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-#auto{display:inline-flex;align-items:center;gap:.6rem;cursor:pointer;font-size:1.3rem;position:relative;z-index:3}
+#auto{position:fixed;top:14px;right:16px;z-index:6;display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;font-size:1.05rem;color:#f5ead6}
 #auto input{display:none}
-#auto .track{display:inline-block;vertical-align:middle;width:52px;height:30px;border-radius:999px;background:rgba(255,255,255,.25);position:relative;transition:background .25s;flex:none}
-#auto .thumb{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#f5ead6;transition:left .25s}
+#auto .track{display:inline-block;vertical-align:middle;width:40px;height:23px;border-radius:999px;background:rgba(255,255,255,.25);position:relative;transition:background .25s;flex:none}
+#auto .thumb{position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:#f5ead6;transition:left .25s}
 #auto input:checked+.track{background:#d4af37}
-#auto input:checked+.track .thumb{left:25px;background:#0a2418}
+#auto input:checked+.track .thumb{left:19px;background:#0a2418}
 #count{background:rgba(0,0,0,.55);padding:.35rem 1rem;border-radius:999px;position:relative;z-index:3}
 button{font:inherit;background:#d4af37;color:#0f2e1f;border:0;border-radius:999px;padding:.6rem 1.4rem;cursor:pointer}
 nav{display:flex;gap:1rem;align-items:center;position:relative;z-index:3}
 </style>
-<div id="bar"></div><canvas id="snow"></canvas>
+<div id="bar"></div><label id="auto" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleAuto()"><span class="track"><span class="thumb"></span></span> autoplay</label><canvas id="snow"></canvas>
 <div id="stage">
 <h1 id="title">Merry Christmas, Hannah</h1>
 <div id="framewrap"><div id="garland"></div><div id="decor"></div>
@@ -101,7 +101,7 @@ window.__layoutDecor=layout;
 </script>
 
 <img id="photo" alt=""></div>
-<div id="count"></div><label id="auto" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleAuto()"><span class="track"><span class="thumb"></span></span> autoplay</label>
+<div id="count"></div>
 
 </div>
 <script>
