@@ -14,6 +14,7 @@ h1{font-size:1.8rem;color:#f5d67b;text-shadow:0 0 18px rgba(212,175,55,.5);margi
 .ball{position:absolute;width:30px;height:30px;border-radius:50%;z-index:4;pointer-events:none;box-shadow:0 4px 10px rgba(0,0,0,.5),inset -4px -6px 10px rgba(0,0,0,.35);animation:bob 2.2s ease-in-out infinite alternate}
 .ball::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:10px;height:8px;background:#d4af37;border-radius:2px}
 @keyframes bob{from{margin-top:0}to{margin-top:-7px}}
+.bulb{position:absolute;width:10px;height:10px;border-radius:50%;z-index:5;pointer-events:none;animation:twinkle .9s ease-in-out infinite alternate}
 .lights{position:absolute;left:2%;right:2%;height:10px;z-index:4;pointer-events:none;
 background:radial-gradient(circle,#ff5a5a 0 4px,transparent 5px) 0 0/46px 10px repeat-x,
 radial-gradient(circle,#ffd75a 0 4px,transparent 5px) 23px 0/46px 10px repeat-x;animation:twinkle 1s steps(2) infinite}
@@ -59,6 +60,18 @@ function layout(){
   if(rotated){[w,h]=[h,w];}
   const ox=(wrap.offsetWidth-w)/2,oy=(wrap.offsetHeight-h)/2;
   const step=52,per=2*(w+h),n=Math.floor(per/step);
+  const bulbColors=["#ff5a5a","#ffd75a","#5aff8a","#5ac8ff","#ff5ad2"];
+  for(let i=0;i<n;i++){
+    let d=i*step+step/2,x,y;
+    if(d<w){x=d;y=0;}else if(d<w+h){x=w;y=d-w;}
+    else if(d<2*w+h){x=2*w+h-d;y=h;}else{x=0;y=per-d;}
+    const b=document.createElement("div");b.className="bulb";
+    const c=bulbColors[i%bulbColors.length];
+    b.style.background=c;b.style.boxShadow=`0 0 12px 4px ${c}`;
+    b.style.animationDelay=(i%5*0.18)+"s";
+    b.style.left=(ox+x-5)+"px";b.style.top=(oy+y-5)+"px";
+    box.appendChild(b);
+  }
   for(let i=0;i<n;i++){
     let d=i*step,x,y;
     if(d<w){x=d;y=0;}else if(d<w+h){x=w;y=d-w;}
