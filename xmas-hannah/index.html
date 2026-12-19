@@ -35,12 +35,6 @@ background:
  radial-gradient(circle at 90% 100%,#f5d67b 0 6px,transparent 7px),
  repeating-linear-gradient(45deg,#0f3d24 0 10px,#1a6b3c 10px 20px,#14532d 20px 30px);
 padding:14px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-#auto{position:absolute;top:-2.1rem;right:0;z-index:6;display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;font-size:1.05rem;color:#f5ead6}
-#auto input{display:none}
-#auto .track{display:inline-block;vertical-align:middle;width:40px;height:23px;border-radius:999px;background:rgba(255,255,255,.25);position:relative;transition:background .25s;flex:none}
-#auto .thumb{position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:#f5ead6;transition:left .25s}
-#auto input:checked+.track{background:#d4af37}
-#auto input:checked+.track .thumb{left:19px;background:#0a2418}
 #count{background:rgba(0,0,0,.55);padding:.35rem 1rem;border-radius:999px;position:relative;z-index:3}
 button{font:inherit;background:#d4af37;color:#0f2e1f;border:0;border-radius:999px;padding:.6rem 1.4rem;cursor:pointer}
 nav{display:flex;gap:1rem;align-items:center;position:relative;z-index:3}
@@ -48,7 +42,7 @@ nav{display:flex;gap:1rem;align-items:center;position:relative;z-index:3}
 <div id="bar"></div><canvas id="snow"></canvas>
 <div id="stage">
 <h1 id="title">Merry Christmas, Hannah</h1>
-<div id="framewrap"><label id="auto" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleAuto()"><span class="track"><span class="thumb"></span></span> autoplay</label><div id="garland"></div><div id="decor"></div>
+<div id="framewrap"><div id="garland"></div><div id="decor"></div>
 <script>
 (function(){
 const wrap=document.getElementById("framewrap"),box=document.getElementById("decor");
@@ -162,7 +156,7 @@ const photos=[{"src":"photos/IMG_5925.jpg","date":"2026-01-04"},
 {"src":"photos/IMG_6918.jpg","date":"2026-10-31"},
 {"src":"photos/IMG_6930.jpg","date":"2026-11-08"},
 {"src":"photos/IMG_6933.jpg","date":"2026-11-15"}];
-let i=-1,timer=null;
+let i=-1;
 const img=document.getElementById("photo"),count=document.getElementById("count"),bar=document.getElementById("bar"),title=document.getElementById("title");
 const fmt=d=>new Date(d+"T12:00").toLocaleDateString("en-CA",{month:"long",day:"numeric"});
 function show(){
@@ -174,21 +168,13 @@ else{img.style.width="100%";img.style.height="100%";img.style.transform="";}
   count.textContent=fmt(photos[i].date)+" · "+(i+1)+" / "+photos.length;bar.style.width=((i+1)/photos.length*100)+"%";
   if(i+1<photos.length)new Image().src=photos[i+1].src;
 }
-function move(d){i=Math.max(-1,Math.min(photos.length,i+d));show();
-if(timer){clearInterval(timer);timer=setInterval(()=>{if(i>=photos.length){toggleAuto();return;}move(1);},5000);}}
+function move(d){i=Math.max(-1,Math.min(photos.length,i+d));show();}
 document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1);});
 let x=null;
 addEventListener("touchstart",e=>x=e.touches[0].clientX);
 let swiped=false;
 addEventListener("click",e=>{if(swiped){swiped=false;return;}move(e.clientX>innerWidth/2?1:-1);});
 addEventListener("touchend",e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>40){swiped=true;move(dx<0?1:-1);}x=null;});
-function toggleAuto(){
-  const b=document.getElementById("auto");
-  if(timer){clearInterval(timer);timer=null;b.querySelector("input").checked=false;}
-  else{if(i<0||i>=photos.length){i=-1;move(1);}
-    timer=setInterval(()=>{if(i>=photos.length){toggleAuto();return;}move(1);},5000);
-    }
-}
 show();
 const c=document.getElementById("snow"),ctx=c.getContext("2d");let W,H,flakes=[];
 function size(){W=c.width=innerWidth;H=c.height=innerHeight;
