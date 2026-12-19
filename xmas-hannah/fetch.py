@@ -8,11 +8,10 @@ Run locally (password stays on this machine):
     python3 fetch.py
 
 Writes thumbs/ (gitignored): one thumbnail per 2026 photo, index.json,
-and index.html, a contact sheet to pick from. Read-only against iCloud.
+Picker page is picker.html beside this file. Read-only against iCloud.
 Full-size downloads happen later, for the picks only.
 """
 
-import html
 import json
 import shutil
 import sys
@@ -48,50 +47,6 @@ def thumb_name(photo, taken):
     # Date prefix keeps the folder chronological; stem keeps it recognizable.
     # Collisions (same name, same day) get a numeric suffix in main().
     return f"{taken:%Y-%m-%d}_{Path(photo.filename).stem}.jpg"
-
-
-def write_contact_sheet(thumbs_dir, entries):
-    cells = "\n".join(
-        f'<figure data-name="{html.escape(e["filename"])}" onclick="toggle(this)">'
-        f'<img src="{html.escape(e["thumb"])}" loading="lazy">'
-        f"<figcaption>{html.escape(e['date'])} · {html.escape(e['filename'])}</figcaption></figure>"
-        for e in entries
-    )
-    page = f"""<!doctype html>
-<meta charset="utf-8">
-<title>2026 photos — pick for the card</title>
-<style>
-body{{font-family:system-ui;margin:1rem;background:#111;color:#eee}}
-main{{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem}}
-figure{{margin:0;cursor:pointer;border:3px solid transparent;border-radius:10px;padding:2px}}
-figure.picked{{border-color:#4ade80;background:#14532d}}
-img{{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}}
-header{{position:sticky;top:0;background:#111;padding:.6rem 0;display:flex;gap:1rem;align-items:center}}
-button{{font-size:1rem;padding:.4rem .9rem;border-radius:8px;border:0;cursor:pointer}}
-figcaption{{font-size:.8rem;opacity:.75;margin-top:.25rem;word-break:break-all}}
-</style>
-<header><h1 style="margin:0">{len(entries)} photos from {YEAR}</h1>
-<span id="count">0 picked</span>
-<button onclick="copyPicks()">Copy picks</button>
-<button onclick="downloadPicks()">Download picks.json</button></header>
-<p>Tap photos to pick them for the card.</p>
-<main>
-{cells}
-</main>
-<script>
-const picked=new Set(JSON.parse(localStorage.getItem("picks")||"[]"));
-function paint(){{document.querySelectorAll("figure").forEach(f=>f.classList.toggle("picked",picked.has(f.dataset.name)));
-document.getElementById("count").textContent=picked.size+" picked";
-localStorage.setItem("picks",JSON.stringify([...picked]));}}
-function toggle(f){{picked.has(f.dataset.name)?picked.delete(f.dataset.name):picked.add(f.dataset.name);paint();}}
-function copyPicks(){{navigator.clipboard.writeText([...picked].join("\n"));}}
-function downloadPicks(){{const a=document.createElement("a");
-a.href=URL.createObjectURL(new Blob([JSON.stringify([...picked],null,2)],{{type:"application/json"}}));
-a.download="picks.json";a.click();}}
-paint();
-</script>
-"""
-    (thumbs_dir / "index.html").write_text(page, encoding="utf-8")
 
 
 def main():
@@ -147,8 +102,7 @@ def main():
 
     entries.sort(key=lambda e: (e["date"], e["filename"]))
     (thumbs / "index.json").write_text(json.dumps(entries, indent=2), encoding="utf-8")
-    write_contact_sheet(thumbs, entries)
-    print(f"\n{len(entries)} thumbnails from {YEAR}. Open thumbs/index.html and pick.")
+    print(f"\n{len(entries)} thumbnails from {YEAR}. Open picker.html and pick.")
 
 
 if __name__ == "__main__":
