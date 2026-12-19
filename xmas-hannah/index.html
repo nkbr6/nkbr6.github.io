@@ -68,7 +68,7 @@ const photos=[{"src":"photos/IMG_5925.jpg","date":"2026-01-04"},
 {"src":"photos/IMG_6643.jpg","date":"2026-07-08"},
 {"src":"photos/IMG_6652.jpg","date":"2026-07-10"},
 {"src":"photos/IMG_6699.jpg","date":"2026-08-08"},
-{"src":"photos/IMG_6705.jpg","date":"2026-08-11"},
+{"src":"photos/IMG_6705.jpg","date":"2026-08-11","rotate":90},
 {"src":"photos/IMG_3976.jpg","date":"2026-08-18"},
 {"src":"photos/IMG_6732.jpg","date":"2026-08-22"},
 {"src":"photos/IMG_2703.jpg","date":"2026-09-02"},
@@ -91,7 +91,7 @@ const fmt=d=>new Date(d+"T12:00").toLocaleDateString("en-CA",{month:"long",day:"
 function show(){
   if(i<0){img.style.display="none";count.textContent="Our 2026, in pictures. Tap Next.";bar.style.width="0";return;}
   if(i>=photos.length){img.style.display="none";title.textContent="Love, Nikita";count.textContent="Merry Christmas";bar.style.width="100%";return;}
-  title.textContent="Merry Christmas, Hannah";img.style.display="block";img.src=photos[i].src;
+  title.textContent="Merry Christmas, Hannah";img.style.display="block";img.src=photos[i].src;img.style.transform=photos[i].rotate?`rotate(${photos[i].rotate}deg)`:"";
   count.textContent=fmt(photos[i].date)+" · "+(i+1)+" / "+photos.length;bar.style.width=((i+1)/photos.length*100)+"%";
   if(i+1<photos.length)new Image().src=photos[i+1].src;
 }
