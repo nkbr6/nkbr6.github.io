@@ -1,5 +1,6 @@
 credentials.json
 session/
 thumbs/
+photos-raw/
 __pycache__/
 .venv/
