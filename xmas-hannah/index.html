@@ -8,9 +8,20 @@ body{margin:0;font-family:Georgia,serif;background:radial-gradient(ellipse at to
 #snow{position:fixed;inset:0;pointer-events:none;z-index:1}
 #stage{position:relative;z-index:2;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1rem;box-sizing:border-box}
 h1{font-size:1.8rem;color:#f5d67b;text-shadow:0 0 18px rgba(212,175,55,.5);margin:0;text-align:center}
-#framewrap{position:relative;display:flex;align-items:center;justify-content:center;width:min(96vw,900px);height:70dvh;overflow:hidden}
-#photo{max-width:92%;max-height:92%;border-radius:12px;object-fit:contain;display:block}
-#garland{position:absolute;inset:0;pointer-events:none;border-radius:14px;
+#framewrap{position:relative;display:inline-flex;align-items:center;justify-content:center;max-width:96vw;height:70dvh}
+#photo{max-width:min(92vw,860px);max-height:70dvh;border-radius:12px;object-fit:contain;display:block}
+#garland{position:absolute;inset:-14px;pointer-events:none;border-radius:18px;
+background:
+ radial-gradient(circle at 10% 0,#e74c3c 0 7px,transparent 8px),
+ radial-gradient(circle at 30% 0,#f5d67b 0 6px,transparent 7px),
+ radial-gradient(circle at 50% 0,#e74c3c 0 7px,transparent 8px),
+ radial-gradient(circle at 70% 0,#f5d67b 0 6px,transparent 7px),
+ radial-gradient(circle at 90% 0,#e74c3c 0 7px,transparent 8px),
+ radial-gradient(circle at 10% 100%,#f5d67b 0 6px,transparent 7px),
+ radial-gradient(circle at 50% 100%,#e74c3c 0 7px,transparent 8px),
+ radial-gradient(circle at 90% 100%,#f5d67b 0 6px,transparent 7px),
+ repeating-linear-gradient(45deg,#0f3d24 0 10px,#1a6b3c 10px 20px,#14532d 20px 30px);
+padding:14px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 background:
  radial-gradient(circle at 8% 4%,#c0392b 0 10px,transparent 11px),
  radial-gradient(circle at 92% 4%,#d4af37 0 10px,transparent 11px),
@@ -98,9 +109,9 @@ let i=-1;
 const img=document.getElementById("photo"),count=document.getElementById("count"),bar=document.getElementById("bar"),title=document.getElementById("title");
 const fmt=d=>new Date(d+"T12:00").toLocaleDateString("en-CA",{month:"long",day:"numeric"});
 function show(){
-  if(i<0){img.style.display="none";count.textContent="Our 2026, in pictures. Tap Next.";bar.style.width="0";return;}
-  if(i>=photos.length){img.style.display="none";title.textContent="Love, Nikita";count.textContent="Merry Christmas";bar.style.width="100%";return;}
-  title.textContent="Merry Christmas, Hannah";img.style.display="block";img.src=photos[i].src;img.style.transform=photos[i].rotate?`rotate(${photos[i].rotate}deg)`:"";
+  if(i<0){img.style.display="none";document.getElementById("garland").style.display="none";document.getElementById("framewrap").style.height="auto";count.textContent="Our 2026, in pictures. Tap Next.";bar.style.width="0";return;}
+  if(i>=photos.length){img.style.display="none";document.getElementById("garland").style.display="none";document.getElementById("framewrap").style.height="auto";title.textContent="Love, Nikita";count.textContent="Merry Christmas";bar.style.width="100%";return;}
+  title.textContent="Merry Christmas, Hannah";img.style.display="block";document.getElementById("garland").style.display="block";document.getElementById("framewrap").style.height="70dvh";img.src=photos[i].src;img.style.transform=photos[i].rotate?`rotate(${photos[i].rotate}deg)`:"";
   count.textContent=fmt(photos[i].date)+" · "+(i+1)+" / "+photos.length;bar.style.width=((i+1)/photos.length*100)+"%";
   if(i+1<photos.length)new Image().src=photos[i+1].src;
 }
