@@ -183,6 +183,16 @@ addEventListener("click", e => {
   move(e.clientX > innerWidth / 2 ? 1 : -1);
 });
 
+/* --- envelope intro --- */
+const envelope = document.getElementById("envelope");
+envelope.addEventListener("click", e => {
+  e.stopPropagation();
+  if (envelope.classList.contains("open")) return;
+  envelope.classList.add("open");
+  setTimeout(() => envelope.classList.add("gone"), 1400);
+  setTimeout(() => envelope.remove(), 2100);
+});
+
 fetch("photos.json")
   .then(r => r.json())
   .then(data => {
