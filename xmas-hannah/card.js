@@ -15,8 +15,6 @@ const title = document.getElementById("title");
 /* --- decorations around the photo perimeter --- */
 (function(){
 const box=document.getElementById("decor");
-const emojis_unused=["🎄","🎁","🍬","⭐","🔔","🎀","❄️","✨","⛄","🧦","🕯️","🍪","🌟","🦌","🎅"];
-const colors_unused=[["#ff9a9a","#c0392b"],["#ffe9a8","#d4af37"],["#a8e6ff","#2471a3"],["#c8f7c5","#1e8449"],["#e8c8ff","#7d3c98"]];
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
 function layout(){
   box.innerHTML="";seed=7;
@@ -26,7 +24,6 @@ function layout(){
   if(rotated){[w,h]=[h,w];}
   const ox=(wrap.offsetWidth-w)/2,oy=(wrap.offsetHeight-h)/2;
   const step=DECOR_STEP,per=2*(w+h),n=Math.floor(per/step);
-  const bulbColors_unused=["#ff5a5a","#ffd75a","#5aff8a","#5ac8ff","#ff5ad2"];
   for(let i=0;i<n;i++){
     let d=i*step+step/2,x,y;
     if(d<w){x=d;y=0;}else if(d<w+h){x=w;y=d-w;}
@@ -52,7 +49,6 @@ function layout(){
   }
 }
 new ResizeObserver(layout).observe(wrap);document.getElementById("photo").addEventListener("load",layout);
-window.__layoutDecor=layout;
 })();
 
 /* --- slideshow --- */
