@@ -10,7 +10,14 @@ body{margin:0;font-family:Georgia,serif;background:radial-gradient(ellipse at to
 h1{font-size:1.8rem;color:#f5d67b;text-shadow:0 0 18px rgba(212,175,55,.5);margin:0;text-align:center}
 #framewrap{position:relative;display:flex;align-items:center;justify-content:center;width:min(96vw,900px);height:70dvh;overflow:hidden}
 #photo{max-width:92%;max-height:92%;border-radius:12px;object-fit:contain;display:block}
-#frame{position:absolute;inset:-2%;width:104%;height:104%;object-fit:fill;pointer-events:none;opacity:.95}
+#garland{position:absolute;inset:0;pointer-events:none;border-radius:14px;
+background:
+ radial-gradient(circle at 8% 4%,#c0392b 0 10px,transparent 11px),
+ radial-gradient(circle at 92% 4%,#d4af37 0 10px,transparent 11px),
+ radial-gradient(circle at 8% 96%,#d4af37 0 10px,transparent 11px),
+ radial-gradient(circle at 92% 96%,#c0392b 0 10px,transparent 11px),
+ repeating-linear-gradient(45deg,#14532d 0 16px,#1a6b3c 16px 32px);
+padding:14px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 #count{background:rgba(0,0,0,.55);padding:.35rem 1rem;border-radius:999px;position:relative;z-index:3}
 button{font:inherit;background:#d4af37;color:#0f2e1f;border:0;border-radius:999px;padding:.6rem 1.4rem;cursor:pointer}
 nav{display:flex;gap:1rem;align-items:center;position:relative;z-index:3}
@@ -18,7 +25,7 @@ nav{display:flex;gap:1rem;align-items:center;position:relative;z-index:3}
 <div id="bar"></div><canvas id="snow"></canvas>
 <div id="stage">
 <h1 id="title">Merry Christmas, Hannah</h1>
-<div id="framewrap"><img id="photo" alt=""><img id="frame" src="frame.png" alt=""></div>
+<div id="framewrap"><div id="garland"></div><img id="photo" alt=""></div>
 <div id="count"></div>
 <nav><button onclick="move(-1)">Back</button><button onclick="move(1)">Next</button></nav>
 </div>
