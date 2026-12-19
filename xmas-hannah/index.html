@@ -53,7 +53,11 @@ const colors=[["#ff9a9a","#c0392b"],["#ffe9a8","#d4af37"],["#a8e6ff","#2471a3"],
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
 function layout(){
   box.innerHTML="";seed=7;
-  const w=wrap.offsetWidth,h=wrap.offsetHeight;if(!w||!h)return;
+  const img=document.getElementById("photo");
+  let w=img.offsetWidth,h=img.offsetHeight;if(!w||!h)return;
+  const rotated=img.style.transform.includes("rotate");
+  if(rotated){[w,h]=[h,w];}
+  const ox=(wrap.offsetWidth-w)/2,oy=(wrap.offsetHeight-h)/2;
   const step=52,per=2*(w+h),n=Math.floor(per/step);
   for(let i=0;i<n;i++){
     let d=i*step,x,y;
@@ -64,11 +68,11 @@ function layout(){
       el.style.background=`radial-gradient(circle at 35% 30%,${c[0]},${c[1]})`;}
     else{el.className="deco";el.textContent=emojis[Math.floor(rnd()*emojis.length)];
       el.style.fontSize=(1.3+rnd()*.7)+"rem";}
-    el.style.left=(x-16)+"px";el.style.top=(y-16)+"px";
+    el.style.left=(ox+x-16)+"px";el.style.top=(oy+y-16)+"px";
     box.appendChild(el);
   }
 }
-new ResizeObserver(layout).observe(wrap);
+new ResizeObserver(layout).observe(wrap);document.getElementById("photo").addEventListener("load",layout);
 window.__layoutDecor=layout;
 })();
 </script>
