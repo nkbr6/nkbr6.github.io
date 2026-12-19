@@ -75,6 +75,8 @@ h1 {
 }
 
 #photo {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   display: block;
@@ -105,6 +107,7 @@ h1 {
 }
 
 .deco, .ball, .bulb {
+  z-index: 4;
   position: absolute;
   pointer-events: none;
 }
