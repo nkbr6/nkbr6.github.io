@@ -42,6 +42,12 @@ background:
  radial-gradient(circle at 92% 96%,#c0392b 0 10px,transparent 11px),
  repeating-linear-gradient(45deg,#14532d 0 16px,#1a6b3c 16px 32px);
 padding:14px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+#auto{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;font-size:1.3rem}
+#auto input{display:none}
+#auto .track{width:52px;height:30px;border-radius:999px;background:rgba(255,255,255,.25);position:relative;transition:background .25s;flex:none}
+#auto .thumb{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#f5ead6;transition:left .25s}
+#auto input:checked+.track{background:#d4af37}
+#auto input:checked+.track .thumb{left:25px;background:#0a2418}
 #count{background:rgba(0,0,0,.55);padding:.35rem 1rem;border-radius:999px;position:relative;z-index:3}
 button{font:inherit;background:#d4af37;color:#0f2e1f;border:0;border-radius:999px;padding:.6rem 1.4rem;cursor:pointer}
 nav{display:flex;gap:1rem;align-items:center;position:relative;z-index:3}
@@ -95,7 +101,7 @@ window.__layoutDecor=layout;
 </script>
 
 <img id="photo" alt=""></div>
-<div id="count"></div><button id="auto" onclick="event.stopPropagation();toggleAuto()">▶ autoplay</button>
+<div id="count"></div><label id="auto" onclick="event.stopPropagation()"><input type="checkbox" onchange="toggleAuto()"><span class="track"><span class="thumb"></span></span> autoplay</label>
 
 </div>
 <script>
@@ -185,10 +191,10 @@ addEventListener("click",e=>{if(swiped){swiped=false;return;}move(e.clientX>inne
 addEventListener("touchend",e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>40){swiped=true;move(dx<0?1:-1);}x=null;});
 function toggleAuto(){
   const b=document.getElementById("auto");
-  if(timer){clearInterval(timer);timer=null;b.textContent="▶ autoplay";}
+  if(timer){clearInterval(timer);timer=null;b.querySelector("input").checked=false;}
   else{if(i<0||i>=photos.length){i=-1;move(1);}
     timer=setInterval(()=>{if(i>=photos.length){toggleAuto();return;}move(1);},5000);
-    b.textContent="⏸ autoplay";}
+    }
 }
 show();
 const c=document.getElementById("snow"),ctx=c.getContext("2d");let W,H,flakes=[];
