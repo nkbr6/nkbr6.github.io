@@ -1,29 +1,23 @@
 #!/usr/bin/env python3
-"""Fetch 2026 iCloud photo thumbnails for Hannah's Christmas card.
+"""Fetch only: 2026 iCloud photo thumbnails + index.json.
 
-Run locally (password stays on this machine):
-    pip install pyicloud
-    # credentials.json beside this file: {"apple_id": "...", "password": "..."}
-    chmod 600 credentials.json
+    python3 auth.py   # once
     python3 fetch.py
-
-Writes thumbs/ (gitignored): one thumbnail per 2026 photo, index.json,
-Picker page is picker/index.html (temp, removable). Read-only against iCloud.
-Full-size downloads happen later, for the picks only.
+Writes thumbs/ (gitignored). Picker is picker/ (temp, removable).
+Read-only against iCloud. Full-size downloads later, picks only.
 """
 
 import json
 import shutil
-import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+from auth import HERE, connect
+
 YEAR = 2026
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".heic", ".heif", ".webp"}
 
 
 def photo_date(photo):
-    """EXIF date if present, else upload date; either may be None."""
     return getattr(photo, "asset_date", None) or getattr(photo, "created", None)
 
 
@@ -35,7 +29,6 @@ def is_wanted(photo, year=YEAR):
 
 
 def save_download(download, dest):
-    """pyicloud versions differ: bytes, or a streamed response."""
     if isinstance(download, (bytes, bytearray)):
         dest.write_bytes(download)
     else:
@@ -44,40 +37,11 @@ def save_download(download, dest):
 
 
 def thumb_name(photo, taken):
-    # Date prefix keeps the folder chronological; stem keeps it recognizable.
-    # Collisions (same name, same day) get a numeric suffix in main().
     return f"{taken:%Y-%m-%d}_{Path(photo.filename).stem}.jpg"
 
 
 def main():
-    try:
-        creds = json.loads((HERE / "credentials.json").read_text(encoding="utf-8"))
-        apple_id, password = creds["apple_id"], creds["password"]
-    except (FileNotFoundError, KeyError, json.JSONDecodeError):
-        sys.exit('Make credentials.json beside fetch.py: {"apple_id": "...", "password": "..."}')
-
-    from pyicloud import PyiCloudService
-
-    api = PyiCloudService(apple_id, password, cookie_directory=str(HERE / "session"))
-
-    if api.requires_2fa:
-        code = input("Enter the 2FA code from an approved device: ").strip()
-        if not api.validate_2fa_code(code):
-            sys.exit("2FA code rejected.")
-    elif api.requires_2sa:
-        devices = api.trusted_devices
-        for i, device in enumerate(devices):
-            print(i, device.get("deviceName") or device.get("phoneNumber"))
-        device = devices[int(input("Pick a device number: "))]
-        if not api.send_verification_code(device):
-            sys.exit("Could not send verification code.")
-        code = input("Enter the code: ").strip()
-        if not api.validate_verification_code(device, code):
-            sys.exit("Verification code rejected.")
-
-    if not api.is_trusted_session:
-        api.trust_session()
-
+    api = connect()
     thumbs = HERE / "thumbs"
     thumbs.mkdir(exist_ok=True)
 
@@ -91,18 +55,15 @@ def main():
             name = f"{taken:%Y-%m-%d}_{Path(photo.filename).stem}-{n}.jpg"
             n += 1
         used.add(name)
-
         dest = thumbs / name
-        if not dest.exists():  # re-runs only fetch what is missing
+        if not dest.exists():
             save_download(photo.download("thumb"), dest)
-        entries.append(
-            {"thumb": name, "filename": photo.filename, "date": f"{taken:%Y-%m-%d}"}
-        )
+        entries.append({"thumb": name, "filename": photo.filename, "date": f"{taken:%Y-%m-%d}"})
         print(len(entries), name)
 
     entries.sort(key=lambda e: (e["date"], e["filename"]))
     (thumbs / "index.json").write_text(json.dumps(entries, indent=2), encoding="utf-8")
-    print(f"\n{len(entries)} thumbnails from {YEAR}. Open picker/index.html (serve xmas-hannah/ over http) and pick.")
+    print(f"\n{len(entries)} thumbnails from {YEAR}. Run picker/picker.py and pick.")
 
 
 if __name__ == "__main__":
