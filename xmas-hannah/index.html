@@ -96,7 +96,7 @@ let timer=null;
 function toggleAuto(){
   const b=document.getElementById("auto");
   if(timer){clearInterval(timer);timer=null;b.textContent="▶ autoplay";}
-  else{if(i<0||i>=photos.length)i=-1;move(1);
+  else{if(i<0||i>=photos.length){i=-1;move(1);}
     timer=setInterval(()=>{if(i>=photos.length){toggleAuto();return;}move(1);},5000);
     b.textContent="⏸ autoplay";}
 }
@@ -183,12 +183,14 @@ else{img.style.width="100%";img.style.height="100%";img.style.transform="";}
   count.textContent=fmt(photos[i].date)+" · "+(i+1)+" / "+photos.length;bar.style.width=((i+1)/photos.length*100)+"%";
   if(i+1<photos.length)new Image().src=photos[i+1].src;
 }
-function move(d){if(timer&&d!==1){} i=Math.max(-1,Math.min(photos.length,i+d));show();}
+function move(d){i=Math.max(-1,Math.min(photos.length,i+d));show();
+if(timer){clearInterval(timer);timer=setInterval(()=>{if(i>=photos.length){toggleAuto();return;}move(1);},5000);}}
 document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1);});
 let x=null;
 addEventListener("touchstart",e=>x=e.touches[0].clientX);
-addEventListener("click",e=>move(e.clientX>innerWidth/2?1:-1));
-addEventListener("touchend",e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>40)move(dx<0?1:-1);x=null;});
+let swiped=false;
+addEventListener("click",e=>{if(swiped){swiped=false;return;}move(e.clientX>innerWidth/2?1:-1);});
+addEventListener("touchend",e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>40){swiped=true;move(dx<0?1:-1);}x=null;});
 show();
 const c=document.getElementById("snow"),ctx=c.getContext("2d");let W,H,flakes=[];
 function size(){W=c.width=innerWidth;H=c.height=innerHeight;
