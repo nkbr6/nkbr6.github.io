@@ -1,192 +1,26 @@
 <!doctype html>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a2418">
-<title>Merry Christmas, Hannah</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
-<style>
-html{background:#0a2418}
-body{margin:0;background:#0a2418;font-family:Caveat,Georgia,serif;font-size:1.5rem;background:radial-gradient(ellipse at top,#1a4a32,#0a2418);color:#f5ead6;overflow:hidden}
-#bar{position:fixed;top:0;left:0;height:4px;background:#d4af37;transition:width .3s;z-index:2}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
-#stage{position:relative;z-index:2;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;padding:1rem;box-sizing:border-box}
-h1{font-family:"Mountains of Christmas",Georgia,serif;font-size:2.3rem;color:#f5d67b;text-shadow:0 0 18px rgba(212,175,55,.5);margin:0;text-align:center}
-#framewrap{position:relative;display:flex;align-items:center;justify-content:center;width:min(88vw,640px);height:62dvh}
-#photo{width:100%;height:100%;border-radius:12px;object-fit:cover;display:block;transition:transform .18s ease}
-.deco{position:absolute;z-index:4;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));animation:bob 2.6s ease-in-out infinite alternate}
-.ball{position:absolute;width:30px;height:30px;border-radius:50%;z-index:4;pointer-events:none;box-shadow:0 4px 10px rgba(0,0,0,.5),inset -4px -6px 10px rgba(0,0,0,.35);animation:bob 2.2s ease-in-out infinite alternate}
-.ball::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:10px;height:8px;background:#d4af37;border-radius:2px}
-@keyframes bob{from{margin-top:0}to{margin-top:-7px}}
-.bulb{position:absolute;width:10px;height:10px;border-radius:50%;z-index:5;pointer-events:none;animation:twinkle .9s ease-in-out infinite alternate}
-.lights{position:absolute;left:2%;right:2%;height:10px;z-index:4;pointer-events:none;
-background:radial-gradient(circle,#ff5a5a 0 4px,transparent 5px) 0 0/46px 10px repeat-x,
-radial-gradient(circle,#ffd75a 0 4px,transparent 5px) 23px 0/46px 10px repeat-x;animation:twinkle 1s steps(2) infinite}
-@keyframes twinkle{50%{opacity:.35}}
-#garland{position:absolute;inset:-14px;pointer-events:none;border-radius:18px;
-background:
- radial-gradient(circle at 10% 0,#e74c3c 0 7px,transparent 8px),
- radial-gradient(circle at 30% 0,#f5d67b 0 6px,transparent 7px),
- radial-gradient(circle at 50% 0,#e74c3c 0 7px,transparent 8px),
- radial-gradient(circle at 70% 0,#f5d67b 0 6px,transparent 7px),
- radial-gradient(circle at 90% 0,#e74c3c 0 7px,transparent 8px),
- radial-gradient(circle at 10% 100%,#f5d67b 0 6px,transparent 7px),
- radial-gradient(circle at 50% 100%,#e74c3c 0 7px,transparent 8px),
- radial-gradient(circle at 90% 100%,#f5d67b 0 6px,transparent 7px),
- repeating-linear-gradient(45deg,#0f3d24 0 10px,#1a6b3c 10px 20px,#14532d 20px 30px);
-padding:14px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-#count{background:rgba(0,0,0,.55);padding:.35rem 1rem;border-radius:999px;position:relative;z-index:3}
-button{font:inherit;background:#d4af37;color:#0f2e1f;border:0;border-radius:999px;padding:.6rem 1.4rem;cursor:pointer}
-nav{display:flex;gap:1rem;align-items:center;position:relative;z-index:3}
-</style>
-<div id="bar"></div><canvas id="snow"></canvas>
-<div id="stage">
-<h1 id="title">Merry Christmas, Hannah</h1>
-<div id="framewrap"><div id="garland"></div><div id="decor"></div>
-<script>
-(function(){
-const wrap=document.getElementById("framewrap"),box=document.getElementById("decor");
-const emojis=["🎄","🎁","🍬","⭐","🔔","🎀","❄️","✨","⛄","🧦","🕯️","🍪","🌟","🦌","🎅"];
-const colors=[["#ff9a9a","#c0392b"],["#ffe9a8","#d4af37"],["#a8e6ff","#2471a3"],["#c8f7c5","#1e8449"],["#e8c8ff","#7d3c98"]];
-let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
-function layout(){
-  box.innerHTML="";seed=7;
-  const img=document.getElementById("photo");
-  let w=img.offsetWidth,h=img.offsetHeight;if(!w||!h)return;
-  const rotated=img.style.transform.includes("rotate");
-  if(rotated){[w,h]=[h,w];}
-  const ox=(wrap.offsetWidth-w)/2,oy=(wrap.offsetHeight-h)/2;
-  const step=52,per=2*(w+h),n=Math.floor(per/step);
-  const bulbColors=["#ff5a5a","#ffd75a","#5aff8a","#5ac8ff","#ff5ad2"];
-  for(let i=0;i<n;i++){
-    let d=i*step+step/2,x,y;
-    if(d<w){x=d;y=0;}else if(d<w+h){x=w;y=d-w;}
-    else if(d<2*w+h){x=2*w+h-d;y=h;}else{x=0;y=per-d;}
-    const b=document.createElement("div");b.className="bulb";
-    const c=bulbColors[i%bulbColors.length];
-    b.style.background=c;b.style.boxShadow=`0 0 12px 4px ${c}`;
-    b.style.animationDelay=(i%5*0.18)+"s";
-    b.style.left=(ox+x-5)+"px";b.style.top=(oy+y-5)+"px";
-    box.appendChild(b);
-  }
-  for(let i=0;i<n;i++){
-    let d=i*step,x,y;
-    if(d<w){x=d;y=0;}else if(d<w+h){x=w;y=d-w;}
-    else if(d<2*w+h){x=2*w+h-d;y=h;}else{x=0;y=per-d;}
-    const el=document.createElement("div");
-    if(i%3===2){el.className="ball";const c=colors[Math.floor(rnd()*colors.length)];
-      el.style.background=`radial-gradient(circle at 35% 30%,${c[0]},${c[1]})`;}
-    else{el.className="deco";el.textContent=emojis[Math.floor(rnd()*emojis.length)];
-      el.style.fontSize=(1.3+rnd()*.7)+"rem";}
-    el.style.left=(ox+x-16)+"px";el.style.top=(oy+y-16)+"px";
-    box.appendChild(el);
-  }
-}
-new ResizeObserver(layout).observe(wrap);document.getElementById("photo").addEventListener("load",layout);
-window.__layoutDecor=layout;
-})();
-</script>
-
-<img id="photo" alt=""></div>
-<div id="count"></div>
-
-</div>
-<script>
-const photos=[{"src":"photos/IMG_5925.jpg","date":"2026-01-04"},
-{"src":"photos/IMG_4170.jpg","date":"2026-01-08"},
-{"src":"photos/IMG_5930.jpg","date":"2026-01-09"},
-{"src":"photos/IMG_5938.jpg","date":"2026-01-14"},
-{"src":"photos/IMG_5958.jpg","date":"2026-01-25"},
-{"src":"photos/IMG_5187.jpg","date":"2026-02-07"},
-{"src":"photos/IMG_5994.jpg","date":"2026-02-12"},
-{"src":"photos/IMG_6011.jpg","date":"2026-02-22"},
-{"src":"photos/IMG_6068.jpg","date":"2026-03-21"},
-{"src":"photos/IMG_6072.jpg","date":"2026-03-21"},
-{"src":"photos/IMG_6078.jpg","date":"2026-03-21"},
-{"src":"photos/IMG_6081.jpg","date":"2026-03-21"},
-{"src":"photos/IMG_6095.jpg","date":"2026-03-21"},
-{"src":"photos/IMG_6101.jpg","date":"2026-03-22"},
-{"src":"photos/IMG_6106.jpg","date":"2026-03-22"},
-{"src":"photos/IMG_6120.jpg","date":"2026-03-22"},
-{"src":"photos/IMG_6123.jpg","date":"2026-03-22"},
-{"src":"photos/IMG_6125.jpg","date":"2026-03-22"},
-{"src":"photos/IMG_6126.jpg","date":"2026-03-22"},
-{"src":"photos/IMG_6132.jpg","date":"2026-03-23"},
-{"src":"photos/IMG_6133.jpg","date":"2026-03-23"},
-{"src":"photos/IMG_6151.jpg","date":"2026-03-24"},
-{"src":"photos/IMG_6171.jpg","date":"2026-03-24"},
-{"src":"photos/IMG_6182.jpg","date":"2026-03-25"},
-{"src":"photos/IMG_6191.jpg","date":"2026-03-26"},
-{"src":"photos/IMG_6203.jpg","date":"2026-03-27"},
-{"src":"photos/IMG_6205.jpg","date":"2026-03-27"},
-{"src":"photos/79641979036__FCE0149E-1AC0-47A2-96F3-882DA9F3D0BF.jpg","date":"2026-03-28"},
-{"src":"photos/IMG_6209.jpg","date":"2026-03-28"},
-{"src":"photos/IMG_6228.jpg","date":"2026-03-29"},
-{"src":"photos/IMG_6229.jpg","date":"2026-03-31","rotate":90},
-{"src":"photos/IMG_6238.jpg","date":"2026-04-01"},
-{"src":"photos/IMG_6244.jpg","date":"2026-04-01"},
-{"src":"photos/IMG_6258.jpg","date":"2026-04-01"},
-{"src":"photos/IMG_6289.jpg","date":"2026-04-01"},
-{"src":"photos/IMG_6297.jpg","date":"2026-04-01"},
-{"src":"photos/IMG_6338.jpg","date":"2026-04-02"},
-{"src":"photos/IMG_6404.jpg","date":"2026-04-02"},
-{"src":"photos/IMG_6428.jpg","date":"2026-04-02"},
-{"src":"photos/IMG_6450.jpg","date":"2026-04-04"},
-{"src":"photos/IMG_6534.jpg","date":"2026-04-28"},
-{"src":"photos/image000000.jpg","date":"2026-04-28"},
-{"src":"photos/IMG_6556.jpg","date":"2026-05-15"},
-{"src":"photos/IMG_6581.jpg","date":"2026-05-27"},
-{"src":"photos/IMG_6643.jpg","date":"2026-07-08"},
-{"src":"photos/IMG_6652.jpg","date":"2026-07-10"},
-{"src":"photos/IMG_6699.jpg","date":"2026-08-08"},
-{"src":"photos/IMG_6705.jpg","date":"2026-08-11","rotate":90},
-{"src":"photos/IMG_3976.jpg","date":"2026-08-18"},
-{"src":"photos/IMG_6732.jpg","date":"2026-08-22"},
-{"src":"photos/IMG_2703.jpg","date":"2026-09-02"},
-{"src":"photos/IMG_6791.jpg","date":"2026-09-13"},
-{"src":"photos/IMG_6802.jpg","date":"2026-09-20"},
-{"src":"photos/IMG_6825.jpg","date":"2026-10-02"},
-{"src":"photos/IMG_2931.jpg","date":"2026-10-05"},
-{"src":"photos/IMG_6836.jpg","date":"2026-10-07"},
-{"src":"photos/IMG_6850.jpg","date":"2026-10-08"},
-{"src":"photos/IMG_6861.jpg","date":"2026-10-09"},
-{"src":"photos/IMG_6875.jpg","date":"2026-10-11"},
-{"src":"photos/IMG_3606.jpg","date":"2026-10-13"},
-{"src":"photos/IMG_6895.jpg","date":"2026-10-18"},
-{"src":"photos/IMG_6918.jpg","date":"2026-10-31"},
-{"src":"photos/IMG_6930.jpg","date":"2026-11-08"},
-{"src":"photos/IMG_6933.jpg","date":"2026-11-15"}];
-let i=-1;
-const img=document.getElementById("photo"),count=document.getElementById("count"),bar=document.getElementById("bar"),title=document.getElementById("title");
-const fmt=d=>new Date(d+"T12:00").toLocaleDateString("en-CA",{month:"long",day:"numeric"});
-function show(){
-  if(i<0){img.style.display="none";document.getElementById("framewrap").style.height="auto";document.querySelectorAll("#decor,.lights,#garland").forEach(e=>e.style.display="none");count.textContent="Our 2026, in pictures. Swipe to begin.";bar.style.width="0";return;}
-  if(i>=photos.length){img.style.display="none";document.getElementById("framewrap").style.height="auto";document.querySelectorAll("#decor,.lights,#garland").forEach(e=>e.style.display="none");title.textContent="Love, Nikita";count.textContent="Merry Christmas";bar.style.width="100%";return;}
-  title.textContent="Merry Christmas, Hannah";img.style.display="block";document.querySelectorAll("#decor,.lights,#garland").forEach(e=>e.style.display="block");document.getElementById("framewrap").style.height="70dvh";img.src=photos[i].src;if(photos[i].rotate){const r=document.getElementById("framewrap").getBoundingClientRect();
-img.style.width=r.height+"px";img.style.height=r.width+"px";img.style.transform=`rotate(${photos[i].rotate}deg)`;}
-else{img.style.width="100%";img.style.height="100%";img.style.transform="";}
-  count.textContent=fmt(photos[i].date)+" · "+(i+1)+" / "+photos.length;bar.style.width=((i+1)/photos.length*100)+"%";
-  if(i+1<photos.length)new Image().src=photos[i+1].src;
-}
-let animating=false;
-function move(d){if(animating)return;const n=Math.max(-1,Math.min(photos.length,i+d));if(n===i)return;
-if(i<0||i>=photos.length){i=n;show();return;}
-animating=true;img.style.transform=`translateX(${-100*d}%)`;
-setTimeout(()=>{i=n;show();img.style.transition="none";img.style.transform=`translateX(${100*d}%)`;
-requestAnimationFrame(()=>requestAnimationFrame(()=>{img.style.transition="";img.style.transform=photos[i]&&photos[i].rotate?`rotate(${photos[i].rotate}deg)`:"";setTimeout(()=>animating=false,180);}));},180);}
-document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1);});
-let x=null;
-addEventListener("touchstart",e=>x=e.touches[0].clientX);
-let swiped=false;
-addEventListener("click",e=>{if(swiped){swiped=false;return;}move(e.clientX>innerWidth/2?1:-1);});
-addEventListener("touchend",e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>40){swiped=true;move(dx<0?1:-1);}x=null;});
-show();
-const c=document.getElementById("snow"),ctx=c.getContext("2d");let W,H,flakes=[];
-function size(){W=c.width=innerWidth;H=c.height=innerHeight;
-flakes=Array.from({length:120},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.5+.5,s:Math.random()*.8+.3,o:Math.random()*.6+.3}));}
-size();addEventListener("resize",size);
-(function snow(){ctx.clearRect(0,0,W,H);ctx.fillStyle="#fff";
-for(const f of flakes){ctx.globalAlpha=f.o;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill();
-f.y+=f.s;f.x+=Math.sin(f.y/40)*.3;if(f.y>H){f.y=-5;f.x=Math.random()*W;}}
-requestAnimationFrame(snow);})();
-</script>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a2418">
+  <title>Merry Christmas, Hannah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="bar"></div>
+  <canvas id="snow"></canvas>
+  <main id="stage">
+    <h1 id="title">Merry Christmas, Hannah</h1>
+    <div id="framewrap">
+      <div id="garland"></div>
+      <div id="decor"></div>
+      <img id="photo" alt="">
+    </div>
+    <div id="count"></div>
+  </main>
+  <script src="card.js"></script>
+</body>
+</html>

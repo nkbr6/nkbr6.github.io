@@ -1,0 +1,163 @@
+/* Christmas card for Hannah */
+:root {
+  --bg: #0a2418;
+  --bg-glow: #1a4a32;
+  --cream: #f5ead6;
+  --gold: #d4af37;
+  --gold-light: #f5d67b;
+  --red: #e74c3c;
+  --pine-dark: #0f3d24;
+  --pine: #1a6b3c;
+  --pine-mid: #14532d;
+  --photo-w: min(88vw, 640px);
+  --photo-h: 62dvh;
+  --slide: .18s;
+}
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at top, var(--bg-glow), var(--bg));
+  color: var(--cream);
+  font-family: Caveat, Georgia, serif;
+  font-size: 1.5rem;
+}
+
+/* progress bar */
+#bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 4px;
+  background: var(--gold);
+  transition: width .3s;
+  z-index: 2;
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#stage {
+  position: relative;
+  z-index: 2;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+h1 {
+  margin: 0;
+  text-align: center;
+  font-family: "Mountains of Christmas", Georgia, serif;
+  font-size: 2.3rem;
+  color: var(--gold-light);
+  text-shadow: 0 0 18px rgba(212, 175, 55, .5);
+}
+
+/* photo + decorations */
+#framewrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--photo-w);
+  height: var(--photo-h);
+}
+
+#photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform var(--slide) ease;
+}
+
+#garland {
+  position: absolute;
+  inset: -14px;
+  padding: 14px;
+  pointer-events: none;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 10% 0, var(--red) 0 7px, transparent 8px),
+    radial-gradient(circle at 30% 0, var(--gold-light) 0 6px, transparent 7px),
+    radial-gradient(circle at 50% 0, var(--red) 0 7px, transparent 8px),
+    radial-gradient(circle at 70% 0, var(--gold-light) 0 6px, transparent 7px),
+    radial-gradient(circle at 90% 0, var(--red) 0 7px, transparent 8px),
+    radial-gradient(circle at 10% 100%, var(--gold-light) 0 6px, transparent 7px),
+    radial-gradient(circle at 50% 100%, var(--red) 0 7px, transparent 8px),
+    radial-gradient(circle at 90% 100%, var(--gold-light) 0 6px, transparent 7px),
+    repeating-linear-gradient(45deg, var(--pine-dark) 0 10px, var(--pine) 10px 20px, var(--pine-mid) 20px 30px);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.deco, .ball, .bulb {
+  position: absolute;
+  pointer-events: none;
+}
+
+.deco {
+  z-index: 4;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .5));
+  animation: bob 2.6s ease-in-out infinite alternate;
+}
+
+.ball {
+  z-index: 4;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .5), inset -4px -6px 10px rgba(0, 0, 0, .35);
+  animation: bob 2.2s ease-in-out infinite alternate;
+}
+
+.ball::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+.bulb {
+  z-index: 5;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: twinkle .9s ease-in-out infinite alternate;
+}
+
+@keyframes bob {
+  from { margin-top: 0; }
+  to   { margin-top: -7px; }
+}
+
+@keyframes twinkle {
+  50% { opacity: .35; }
+}
+
+/* date caption */
+#count {
+  position: relative;
+  z-index: 3;
+  padding: .35rem 1rem;
+  background: rgba(0, 0, 0, .55);
+  border-radius: 999px;
+}
