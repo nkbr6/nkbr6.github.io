@@ -16,7 +16,7 @@
   <div class="mainbar">
     <div class="logo">Tangerine</div>
     <nav class="mainnav"><a href="#">Save</a><a href="#">Spend</a><a href="#">Invest</a><a href="#">Borrow</a><a href="#">Learn</a></nav>
-    <div class="actions"><span class="search">⌕</span><a class="btn outline" href="#">Log in</a><a class="btn solid" href="#">Become a Client</a></div>
+    <div class="actions"><span class="search">⌕</span><a class="btn outline" href="login.html">Log in</a><a class="btn solid" href="#">Become a Client</a></div>
   </div>
 </header>
 
@@ -76,31 +76,5 @@
 </footer>
 <div class="feedback">Feedback</div>
 <div class="chat">💬</div>
-<div class="modal-backdrop" id="loginModal" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-    <button class="modal-close" id="loginClose" aria-label="Close">✕</button>
-    <div class="logo">Tangerine</div>
-    <h2 id="loginTitle">Nice try 😌</h2>
-    <p>Real login lives at tangerine.ca. This parody collects nothing — AEM would take 6 sprints to ship even this modal.</p>
-    <a class="btn solid big" href="https://www.tangerine.ca" rel="noopener">Go to real Tangerine</a>
-    <button class="btn outline dark big" id="demoBtn">Peek fake dashboard</button>
-  </div>
-</div>
-<section class="dashboard" id="dashboard" hidden>
-  <p class="eyebrow">FAKE DASHBOARD — PARODY</p>
-  <h2>Hi Hannah 👋</h2>
-  <div class="grid">
-    <article><h3>Chequing</h3><strong>$4,206.90</strong><p>Totally made up.</p></article>
-    <article><h3>Savings</h3><strong>$69,420.00</strong><p>Nice.</p></article>
-    <article><h3>AEM tickets closed</h3><strong>0</strong><p>This page shipped faster.</p></article>
-  </div>
-</section>
-<script>
-const modal=document.getElementById('loginModal');
-document.querySelectorAll('a').forEach(a=>{if(a.textContent.trim()==='Log in')a.addEventListener('click',e=>{e.preventDefault();modal.hidden=false;});});
-document.getElementById('loginClose').onclick=()=>modal.hidden=true;
-modal.addEventListener('click',e=>{if(e.target===modal)modal.hidden=true;});
-document.getElementById('demoBtn').onclick=()=>{modal.hidden=true;const d=document.getElementById('dashboard');d.hidden=false;d.scrollIntoView({behavior:'smooth'});};
-</script>
 </body>
 </html>

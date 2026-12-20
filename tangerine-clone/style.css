@@ -68,3 +68,12 @@ footer{background:#f1ede8;padding:56px 32px 32px}
 .dashboard{background:var(--cream);padding:64px 32px}
 .dashboard>*{max-width:1280px;margin-left:auto;margin-right:auto}
 .dashboard strong{color:var(--orange);font-size:30px}
+.login-wrap{min-height:calc(100vh - 40px);background:var(--cream);display:grid;place-items:center;padding:40px 20px}
+.login-card{background:#fff;border-radius:22px;padding:40px;max-width:440px;width:100%;box-shadow:0 10px 36px rgba(0,0,0,.08)}
+.login-title{font-size:34px;margin:18px 0 24px}
+.login-card label{display:block;font-weight:700;font-size:14px;margin:18px 0}
+.login-card input{display:block;width:100%;margin-top:8px;padding:14px 16px;border:2px solid #ddd6ce;border-radius:12px;font:inherit;background:#faf7f2;color:var(--ink)}
+.login-btn{display:block;text-align:center;margin-top:24px}
+.login-links{display:flex;justify-content:space-between;margin-top:20px;font-size:14px}
+.login-links a,.login-note a{color:var(--orange);font-weight:700}
+.login-note{font-size:13px;color:#777;line-height:1.5}
