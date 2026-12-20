@@ -3,56 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Online Banking (parody demo)</title>
+<title>Overview | Tangerine (parody)</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="bank">
 <div class="parody">PARODY DEMO — fake online banking, made-up balances, not Tangerine Bank.</div>
-<header>
-  <div class="mainbar">
-    <div class="logo">Tangerine</div>
-    <nav class="mainnav">
-      <a href="#" class="active-nav">Accounts</a>
-      <a href="#" data-joke="Move Money? In this economy? AEM said Q3.">Move Money</a>
-      <a href="#" data-joke="Bills paid themselves out of respect.">Pay Bills</a>
-      <a href="#" data-joke="Profile pic: still loading since 2019.">Profile</a>
-    </nav>
-    <div class="actions"><span class="hi">Hi Hannah 👋</span><a class="btn outline" href="index.html">Log out</a></div>
+<header class="bank-header">
+  <div class="bank-top">
+    <div class="bank-logo">Tangerine<span>®</span></div>
+    <nav><a href="#" data-joke="My Tangerine, your Tangerine, our Tangerine.">My Tangerine</a><a href="#" data-joke="Products: tongs, apparently.">Products</a><a href="#" data-joke="Ways to Bank: this page, shipped in minutes.">Ways to Bank</a><a href="#" data-joke="Blog post #1: AEM could never.">Blog</a><a href="#" data-joke="About Us: two people and a joke.">About Us</a></nav>
+    <div class="bank-user">HANNAH S. ⌄ &nbsp; 🌐 FR &nbsp; 🔍 &nbsp; ✉️</div>
+  </div>
+  <div class="bank-sub">
+    <nav><a href="#" class="on">Overview</a><a href="#" data-joke="Insights: you spend money on tongs.">Insights</a><a href="#" data-joke="Transactions live below, champ.">Transactions</a><a href="#" data-joke="Budget: $0 daily fees, infinite vibes.">Budget</a><a href="#" data-joke="Goals: ship faster than AEM. Done.">Goals</a><a href="#" data-joke="Money Rules: rule 1, no rubber grips.">Money Rules</a><a href="#" data-joke="Credit Score: 850 (emotional).">Credit Score</a></nav>
+    <nav class="bank-actions"><a href="#" data-joke="Move Money? In this economy? AEM said Q3.">Transfer Money $</a><a href="#" data-joke="Bills paid themselves out of respect.">Pay Bills ✓</a><a href="#" data-joke="e-Transfer sent to future Hannah. She says thanks.">Interac e-Transfer ✓</a></nav>
   </div>
 </header>
 
-<section class="banking">
-  <p class="eyebrow">FAKE ONLINE BANKING — PARODY</p>
-  <h2>Your Accounts</h2>
-  <div class="grid">
-    <article class="acct"><p class="acct-type">CHEQUING ····4206</p><strong>$4,206.90</strong><p>Totally made up.</p><a href="#" data-joke="Account details are in another castle.">View account ›</a></article>
-    <article class="acct"><p class="acct-type">SAVINGS ····6942</p><strong>$69,420.00</strong><p>Nice.</p><a href="#" data-joke="Interest rate: vibes%.">View account ›</a></article>
-    <article class="acct"><p class="acct-type">AEM TICKETS CLOSED</p><strong>0</strong><p>This page shipped faster.</p><a href="#" data-joke="Ticket status: in refinement forever.">View tickets ›</a></article>
-  </div>
+<main class="bank-main">
+  <section class="insight">
+    <button class="chev" data-joke="Previous insight: still funny.">‹</button>
+    <div class="insight-text">
+      <h2>Your Client Card is on its way. Activate it below once you receive it.</h2>
+      <a class="btn dark-pill" href="#" data-joke="Card activated in your heart.">Activate Card</a>
+      <a class="dismiss" href="#" data-joke="Dismissed. Insight respects your boundaries.">Dismiss to 'Insights'</a>
+    </div>
+    <div class="insight-icon">💳</div>
+    <button class="chev" data-joke="Next insight: Hannah works here lol.">›</button>
+  </section>
 
-  <h2 class="tx-title">Recent Transactions</h2>
-  <div class="tx-card">
-    <table class="tx">
-      <thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Balance</th></tr></thead>
-      <tbody>
-        <tr><td>Dec 20</td><td>AMAZON.CA — tongs (9" AND mini, obviously)</td><td class="neg">-$75.69</td><td>$4,206.90</td></tr>
-        <tr><td>Dec 20</td><td>MYSTERY PURCHASE — mind your business</td><td class="neg">-$133.34</td><td>$4,282.59</td></tr>
-        <tr><td>Dec 19</td><td>LAWYERS — marriage contract, signed ✍️</td><td class="neg">-$678.00</td><td>$4,415.93</td></tr>
-        <tr><td>Dec 18</td><td>GITHUB PAGES — xmas card hosting</td><td>$0.00</td><td>$5,093.93</td></tr>
-        <tr><td>Dec 17</td><td>HOME HARDWARE — horse bedding pellets??</td><td class="neg">-$42.00</td><td>$5,093.93</td></tr>
-        <tr><td>Dec 16</td><td>WAIPOS BIRTHDAY DINNER</td><td class="neg">-$88.16</td><td>$5,135.93</td></tr>
-        <tr><td>Dec 15</td><td>LINEAR ALGEBRA — half a chapter, counts</td><td class="pos">+respect</td><td>$5,224.09</td></tr>
-        <tr><td>Dec 14</td><td>UBUNTU PC — snap removed, peace restored</td><td>$0.00</td><td>$5,224.09</td></tr>
-      </tbody>
-    </table>
-  </div>
+  <section class="accounts">
+    <h2>Accounts</h2>
+    <div class="summary-row">
+      <div class="summary-box"><div class="summary-line"><span>What I Have</span><strong>$69,420.18</strong></div><a href="#" data-joke="Summary: rich in tongs.">See summary ⌄</a></div>
+      <div class="summary-box"><div class="summary-line"><span>What I Owe</span><strong>$0.00</strong></div></div>
+    </div>
 
-  <div class="quick">
-    <a class="btn solid big" href="#" data-joke="e-Transfer sent to: future Hannah. She says thanks.">Send e-Transfer</a>
-    <a class="btn outline dark big" href="#" data-joke="Deposit cheque? Just take a photo of your feelings.">Deposit a Cheque</a>
-    <a class="btn outline dark big" href="#" data-joke="Statements are just vibes with dates.">Statements</a>
-  </div>
-</section>
+    <div class="tabs">
+      <a href="#" class="on">▦<span>All</span></a>
+      <a href="#" data-joke="Spending tab: tongs, tongs, tongs.">💳<span>Spending</span></a>
+      <a href="#" data-joke="Saving tab: nice.">🐷<span>Saving</span></a>
+      <a href="#" data-joke="Investing tab: stonks only go up in parodies.">📈<span>Investing</span></a>
+      <a href="#" data-joke="Borrowing tab: borrow my heart, interest free.">🏠<span>Borrowing</span></a>
+      <a href="#" data-joke="External tab: other banks could never.">🛡️<span>External</span></a>
+    </div>
+
+    <h3>Spending</h3>
+    <div class="acct-line"><span>Chequing <em>**4206</em> | Chequing Account</span><strong>$4,206.90</strong></div>
+    <a class="add-funds" href="#" data-joke="Funds added emotionally.">Add funds ›</a>
+
+    <h3>Saving</h3>
+    <div class="acct-line"><span>Savings <em>**6942</em> | Savings Account</span><strong>$65,213.28</strong></div>
+    <div class="acct-line total"><span>Total Savings</span><strong>$65,213.28</strong></div>
+
+    <div class="acct-btns">
+      <a class="btn solid" href="#" data-joke="Account opened: Vibes Account, 0% fees.">Open an Account</a>
+      <a class="btn outline dark" href="#" data-joke="Registered account transferred to the shadow realm.">Transfer a Registered Account</a>
+      <a class="btn outline dark" href="#" data-joke="Statements are just vibes with dates.">Statements</a>
+    </div>
+
+    <h3>External Accounts</h3>
+    <p class="muted">You can link accounts you have at other banks to your Tangerine Accounts so that it's easy to move money.</p>
+    <a class="btn outline dark" href="#" data-joke="External account linked: Duke's crib vault.">Link Account</a>
+  </section>
+
+  <section class="tx-section">
+    <h2>Recent Transactions</h2>
+    <div class="tx-card">
+      <table class="tx">
+        <thead><tr><th>Date</th><th>Description</th><th>Amount</th></tr></thead>
+        <tbody>
+          <tr><td>Dec 20</td><td>AMAZON.CA — tongs (9" AND mini, obviously)</td><td class="neg">-$75.69</td></tr>
+          <tr><td>Dec 20</td><td>MYSTERY PURCHASE — mind your business</td><td class="neg">-$133.34</td></tr>
+          <tr><td>Dec 19</td><td>LAWYERS — marriage contract, signed ✍️</td><td class="neg">-$678.00</td></tr>
+          <tr><td>Dec 18</td><td>GITHUB PAGES — xmas card hosting</td><td>$0.00</td></tr>
+          <tr><td>Dec 17</td><td>HOME HARDWARE — horse bedding pellets??</td><td class="neg">-$42.00</td></tr>
+          <tr><td>Dec 16</td><td>WAIPOS BIRTHDAY DINNER</td><td class="neg">-$88.16</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="app-card">
+    <div class="app-art">📱📱📱</div>
+    <div>
+      <h3>Discover more in the app</h3>
+      <p class="muted">Scan the QR code for exclusive features and a better experience at your fingertips.</p>
+      <div class="qr">▦</div>
+      <p><a href="#" data-joke="App Store: parody app pending review since forever."> App Store</a> · <a href="#" data-joke="Google Play: same, but Android.">▶ Google Play</a></p>
+    </div>
+  </section>
+
+  <p class="legal">Parody demo only. Real Tangerine Bank is a wholly-owned subsidiary of The Bank of Nova Scotia and a member of CDIC in its own right. This page is a joke for Hannah.</p>
+</main>
+
+<footer class="bank-footer">
+  <nav><a href="#" data-joke="ABM Locator: nearest ABM is in your heart.">ABM Locator</a>|<a href="#" data-joke="FAQs: Q: is this real? A: lol no.">FAQs</a>|<a href="#" data-joke="Careers: hiring one AEM escapee.">Careers</a>|<a href="#" data-joke="Contact Us: yell into the void, we answer fast.">Contact Us</a>|<a href="#" data-joke="About Us: see Blog.">About Us</a>|<a href="#" data-joke="Rates: vibes%.">Rates</a></nav>
+  <p class="social">◎ in ▶ 𝕏 f ♪</p>
+  <nav class="small-links"><a href="#" data-joke="Privacy: we collect nothing, unlike AEM cookies.">Privacy</a><a href="#" data-joke="Legal: parody, clearly labelled.">Legal</a><a href="#" data-joke="Security: fields locked, jokes unlocked.">Security</a><a href="#" data-joke="Accessibility: jokes for everyone.">Accessibility</a><a href="#" data-joke="AdChoices: choose fewer ads, more tongs.">AdChoices</a></nav>
+</footer>
 
 <div class="modal-backdrop" id="jokeModal" hidden>
   <div class="modal" role="dialog" aria-modal="true">
