@@ -3,26 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dashboard (parody demo)</title>
+<title>Online Banking (parody demo)</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="parody">PARODY DEMO — fake dashboard, made-up balances, not Tangerine Bank.</div>
+<div class="parody">PARODY DEMO — fake online banking, made-up balances, not Tangerine Bank.</div>
 <header>
   <div class="mainbar">
     <div class="logo">Tangerine</div>
-    <nav class="mainnav"><a href="#">Accounts</a><a href="#">Move Money</a><a href="#">Pay Bills</a><a href="#">Profile</a></nav>
-    <div class="actions"><a class="btn outline" href="index.html">Log out</a></div>
+    <nav class="mainnav">
+      <a href="#" class="active-nav">Accounts</a>
+      <a href="#" data-joke="Move Money? In this economy? AEM said Q3.">Move Money</a>
+      <a href="#" data-joke="Bills paid themselves out of respect.">Pay Bills</a>
+      <a href="#" data-joke="Profile pic: still loading since 2019.">Profile</a>
+    </nav>
+    <div class="actions"><span class="hi">Hi Hannah 👋</span><a class="btn outline" href="index.html">Log out</a></div>
   </div>
 </header>
-<section class="dashboard">
-  <p class="eyebrow">FAKE DASHBOARD — PARODY</p>
-  <h2>Hi Hannah 👋</h2>
+
+<section class="banking">
+  <p class="eyebrow">FAKE ONLINE BANKING — PARODY</p>
+  <h2>Your Accounts</h2>
   <div class="grid">
-    <article><h3>Chequing</h3><strong>$4,206.90</strong><p>Totally made up.</p></article>
-    <article><h3>Savings</h3><strong>$69,420.00</strong><p>Nice.</p></article>
-    <article><h3>AEM tickets closed</h3><strong>0</strong><p>This page shipped faster.</p></article>
+    <article class="acct"><p class="acct-type">CHEQUING ····4206</p><strong>$4,206.90</strong><p>Totally made up.</p><a href="#" data-joke="Account details are in another castle.">View account ›</a></article>
+    <article class="acct"><p class="acct-type">SAVINGS ····6942</p><strong>$69,420.00</strong><p>Nice.</p><a href="#" data-joke="Interest rate: vibes%.">View account ›</a></article>
+    <article class="acct"><p class="acct-type">AEM TICKETS CLOSED</p><strong>0</strong><p>This page shipped faster.</p><a href="#" data-joke="Ticket status: in refinement forever.">View tickets ›</a></article>
+  </div>
+
+  <h2 class="tx-title">Recent Transactions</h2>
+  <div class="tx-card">
+    <table class="tx">
+      <thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Balance</th></tr></thead>
+      <tbody>
+        <tr><td>Dec 20</td><td>AMAZON.CA — tongs (9" AND mini, obviously)</td><td class="neg">-$75.69</td><td>$4,206.90</td></tr>
+        <tr><td>Dec 20</td><td>MYSTERY PURCHASE — mind your business</td><td class="neg">-$133.34</td><td>$4,282.59</td></tr>
+        <tr><td>Dec 19</td><td>LAWYERS — marriage contract, signed ✍️</td><td class="neg">-$678.00</td><td>$4,415.93</td></tr>
+        <tr><td>Dec 18</td><td>GITHUB PAGES — xmas card hosting</td><td>$0.00</td><td>$5,093.93</td></tr>
+        <tr><td>Dec 17</td><td>HOME HARDWARE — horse bedding pellets??</td><td class="neg">-$42.00</td><td>$5,093.93</td></tr>
+        <tr><td>Dec 16</td><td>WAIPOS BIRTHDAY DINNER</td><td class="neg">-$88.16</td><td>$5,135.93</td></tr>
+        <tr><td>Dec 15</td><td>LINEAR ALGEBRA — half a chapter, counts</td><td class="pos">+respect</td><td>$5,224.09</td></tr>
+        <tr><td>Dec 14</td><td>UBUNTU PC — snap removed, peace restored</td><td>$0.00</td><td>$5,224.09</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="quick">
+    <a class="btn solid big" href="#" data-joke="e-Transfer sent to: future Hannah. She says thanks.">Send e-Transfer</a>
+    <a class="btn outline dark big" href="#" data-joke="Deposit cheque? Just take a photo of your feelings.">Deposit a Cheque</a>
+    <a class="btn outline dark big" href="#" data-joke="Statements are just vibes with dates.">Statements</a>
   </div>
 </section>
+
+<div class="modal-backdrop" id="jokeModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="jokeClose" aria-label="Close">✕</button>
+    <div class="logo">Tangerine</div>
+    <p id="jokeText"></p>
+    <button class="btn solid big" id="jokeOk">lol ok</button>
+  </div>
+</div>
+<script>
+const modal=document.getElementById('jokeModal'),txt=document.getElementById('jokeText');
+document.querySelectorAll('[data-joke]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();txt.textContent=a.dataset.joke;modal.hidden=false;}));
+const close=()=>modal.hidden=true;
+document.getElementById('jokeClose').onclick=close;
+document.getElementById('jokeOk').onclick=close;
+modal.addEventListener('click',e=>{if(e.target===modal)close();});
+</script>
 </body>
 </html>
