@@ -164,6 +164,14 @@ function move(d) {
 document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") move(1);
   if (e.key === "ArrowLeft") move(-1);
+  if (e.key === "End" || e.key.toLowerCase() === "e") {
+    i = photos.length;
+    show();
+  }
+  if (e.key === "Home") {
+    i = -1;
+    show();
+  }
 });
 
 let touchX = null;
