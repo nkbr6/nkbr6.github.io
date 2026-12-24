@@ -20,6 +20,7 @@ const bar = document.getElementById("bar");
 const title = document.getElementById("title");
 const decorBox = document.getElementById("decor");
 const garland = document.getElementById("garland");
+const tangerineLink = document.getElementById("tangerine-link");
 
 /* --- decorations around the photo perimeter --- */
 
@@ -111,8 +112,10 @@ function show() {
     title.textContent = "Love, Nikita";
     count.textContent = "Merry Christmas";
     bar.style.width = "100%";
+    tangerineLink.hidden = false;
     return;
   }
+  tangerineLink.hidden = true;
   title.textContent = "Merry Christmas, Hannah";
   setFrameVisible(true);
   img.src = photos[i].src;

@@ -173,6 +173,18 @@ h1 {
   border-radius: 999px;
 }
 
+#tangerine-link {
+  position: relative;
+  z-index: 3;
+  margin-top: 1rem;
+  padding: .5rem 1.1rem;
+  background: #ff6600;
+  color: #fff;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 1.15rem;
+}
+
 /* envelope intro */
 #envelope {
   position: fixed;
