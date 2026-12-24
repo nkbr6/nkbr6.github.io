@@ -11,7 +11,7 @@
   --pine-mid: #14532d;
   --photo-w: min(88vw, 640px);
   --photo-h: 62dvh;
-  --slide: .18s;
+  --slide: .32s;
 }
 
 html { background: var(--bg); }
@@ -82,7 +82,8 @@ h1 {
   display: block;
   object-fit: cover;
   border-radius: 12px;
-  transition: transform var(--slide) ease;
+  transition: transform var(--slide) cubic-bezier(.22,.61,.36,1);
+  will-change: transform;
 }
 
 #decor {
@@ -155,8 +156,8 @@ h1 {
 }
 
 @keyframes bob {
-  from { margin-top: 0; }
-  to   { margin-top: -7px; }
+  from { transform: translateY(0); }
+  to   { transform: translateY(-7px); }
 }
 
 @keyframes twinkle {

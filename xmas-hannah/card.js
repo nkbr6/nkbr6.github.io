@@ -1,7 +1,7 @@
 // Christmas card for Hannah — slideshow, decorations, snow
 
 const DECOR_STEP = 52; // px between decorations around the photo
-const SLIDE_MS = 180;
+const SLIDE_MS = 320;
 const SNOWFLAKES = 120;
 const EMOJIS = ["🎄", "🎁", "🍬", "⭐", "🔔", "🎀", "❄️", "✨", "⛄", "🧦", "🕯️", "🍪", "🌟", "🦌", "🎅"];
 const BALL_COLORS = [
