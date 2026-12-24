@@ -275,3 +275,17 @@ h1{font-size:38px}
 .login-head-inner{padding:0 20px}
 .login-wrap{padding:32px 16px 48px}
 }
+
+/* cloned destination pages */
+.page-hero{background:#fbf6f0}
+.page-hero-inner{max-width:1280px;margin:auto;padding:64px 32px}
+.page-hero h1{margin:10px 0 14px;max-width:820px}
+.rate-wrap{margin-top:36px}
+.rate-table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.rate-table td{padding:16px 22px;border-top:1px solid #f0eae2;font-size:16px}
+.rate-table tr:first-child td{border-top:0}
+.rate-table td:last-child{text-align:right;color:var(--orange);white-space:nowrap}
+@media(max-width:820px){
+.page-hero-inner{padding:40px 20px}
+.rate-table td{padding:14px 16px}
+}
