@@ -48,12 +48,12 @@
 <section class="finder">
   <h2>Grow your money, your way</h2>
   <div class="grid">
-    <article><div class="icon-chip">🐷</div><h3>Savings</h3><p>Reach your goals easily.</p><a href="savings.html">Learn more ›</a></article>
-    <article><div class="icon-chip">💳</div><h3>Chequing</h3><p>Everyday spending and bills.</p><a href="chequing.html">Learn more ›</a></article>
-    <article><div class="icon-chip">🎁</div><h3>Credit Cards</h3><p>Turn purchases into rewards.</p><a href="credit-cards.html">Learn more ›</a></article>
-    <article><div class="icon-chip">🏠</div><h3>Mortgages</h3><p>Mortgages that fit your life.</p><a href="mortgages.html">Learn more ›</a></article>
-    <article><div class="icon-chip">🔒</div><h3>GICs</h3><p>Guaranteed interest rates.</p><a href="gics.html">Learn more ›</a></article>
-    <article><div class="icon-chip">📈</div><h3>Investment Funds</h3><p>Do your future a favour.</p><a href="investment-funds.html">Learn more ›</a></article>
+    <article><div class="icon-chip" aria-hidden="true">🐷</div><h3>Savings</h3><p>Reach your goals easily.</p><a href="savings.html">Learn more ›</a></article>
+    <article><div class="icon-chip" aria-hidden="true">💳</div><h3>Chequing</h3><p>Everyday spending and bills.</p><a href="chequing.html">Learn more ›</a></article>
+    <article><div class="icon-chip" aria-hidden="true">🎁</div><h3>Credit Cards</h3><p>Turn purchases into rewards.</p><a href="credit-cards.html">Learn more ›</a></article>
+    <article><div class="icon-chip" aria-hidden="true">🏠</div><h3>Mortgages</h3><p>Mortgages that fit your life.</p><a href="mortgages.html">Learn more ›</a></article>
+    <article><div class="icon-chip" aria-hidden="true">🔒</div><h3>GICs</h3><p>Guaranteed interest rates.</p><a href="gics.html">Learn more ›</a></article>
+    <article><div class="icon-chip" aria-hidden="true">📈</div><h3>Investment Funds</h3><p>Do your future a favour.</p><a href="investment-funds.html">Learn more ›</a></article>
   </div>
 </section>
 
@@ -68,9 +68,9 @@
 <section class="finder alt">
   <h2>Everyday banking, made simple</h2>
   <div class="grid three">
-    <article><div class="art peach">📱</div><h3>Mobile app</h3><p>Bank from anywhere, anytime.</p><a href="app.html">Learn more ›</a></article>
-    <article><div class="art teal">💸</div><h3>No-fee chequing</h3><p>Everyday spending, zero daily fees.</p><a href="chequing.html">Learn more ›</a></article>
-    <article><div class="art purple">🎯</div><h3>Goals</h3><p>Save for what matters most.</p><a href="goals.html">Learn more ›</a></article>
+    <article><div class="art peach" aria-hidden="true">📱</div><h3>Mobile app</h3><p>Bank from anywhere, anytime.</p><a href="app.html">Learn more ›</a></article>
+    <article><div class="art teal" aria-hidden="true">💸</div><h3>No-fee chequing</h3><p>Everyday spending, zero daily fees.</p><a href="chequing.html">Learn more ›</a></article>
+    <article><div class="art purple" aria-hidden="true">🎯</div><h3>Goals</h3><p>Save for what matters most.</p><a href="goals.html">Learn more ›</a></article>
   </div>
 </section>
 
@@ -88,12 +88,12 @@
 <section class="band">
   <h2>Award-winning banking</h2>
   <p class="muted">Recognized for client satisfaction, year after year.</p>
-  <p class="badges">🏆 &nbsp;🏅 &nbsp;⭐ &nbsp;🍊</p>
+  <p class="badges" aria-hidden="true">🏆 &nbsp;🏅 &nbsp;⭐ &nbsp;🍊</p>
   <a class="text-link" href="awards.html">Learn more ›</a>
 </section>
 
 <section class="band tinted">
-  <div class="icon-chip large">🔒</div>
+  <div class="icon-chip large" aria-hidden="true">🔒</div>
   <h2>Your security, guaranteed</h2>
   <p class="muted">Bank with confidence, protected every step of the way.</p>
   <a class="text-link" href="security.html">Security Guarantee ›</a>
@@ -106,8 +106,8 @@
       <h2>Get our app</h2>
       <p>Sign up digitally in the app, bank from anywhere.</p>
       <div class="store-btns">
-        <a class="btn dark-pill" href="app.html"> Download on the App Store</a>
-        <a class="btn dark-pill" href="app.html">▶ Get it on Google Play</a>
+        <a class="btn dark-pill" href="app.html#app-store"> Download on the App Store</a>
+        <a class="btn dark-pill" href="app.html#google-play">▶ Get it on Google Play</a>
       </div>
     </div>
   </div>
@@ -138,24 +138,9 @@
     <a href="accessibility.html">Accessibility</a>
     <a href="adchoices.html">AdChoices</a>
   </nav>
-  <p class="small">Parody demo only — not Tangerine Bank. Real site: tangerine.ca · CDIC member info lives there too.</p>
+  <p class="small">Parody demo only — not Tangerine Bank. Real site: tangerine.ca · CDIC deposit insurance applies to real Tangerine accounts, not this parody; CDIC member info lives there too.</p>
 </footer>
-<div class="feedback">Feedback</div>
+<a class="feedback" href="faq.html">Feedback</a>
 
-<div class="modal-backdrop" id="jokeModal" hidden>
-  <div class="modal" role="dialog" aria-modal="true">
-    <button class="modal-close" id="jokeClose" aria-label="Close">✕</button>
-    <p id="jokeText"></p>
-    <button class="btn solid big" id="jokeOk">lol ok</button>
-  </div>
-</div>
-<script>
-const modal=document.getElementById('jokeModal'),txt=document.getElementById('jokeText');
-document.querySelectorAll('[data-joke]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();txt.textContent=a.dataset.joke;modal.hidden=false;}));
-const close=()=>modal.hidden=true;
-document.getElementById('jokeClose').onclick=close;
-document.getElementById('jokeOk').onclick=close;
-modal.addEventListener('click',e=>{if(e.target===modal)close();});
-</script>
 </body>
 </html>

@@ -31,21 +31,34 @@
 </header>
 <section class="page-hero">
   <div class="page-hero-inner">
-    <p class="eyebrow">SEARCH</p>
-    <h1>Search the parody</h1>
-    <p class="sub">No search box, no tracking. Popular destinations below.</p>
-    <div class="cta">
-      <a class="btn solid big" href="save.html">Browse products</a>
-      <a class="btn outline dark big" href="login.html">Log in</a>
+    <div class="page-hero-text">
+      <p class="eyebrow">SEARCH</p>
+      <h1>Search the parody</h1>
+      <p class="sub">A search box, locked like everything else here. No tracking, no form, no results — popular destinations below.</p>
+      <label class="search-box">Search the parody
+        <input type="search" placeholder="Try &quot;tongs&quot; (disabled)" disabled autocomplete="off">
+      </label>
+      <p class="fineprint">Search is disabled on purpose: this parody collects and tracks nothing.</p>
+      <div class="cta">
+        <a class="btn solid big" href="save.html">Browse products</a>
+        <a class="btn outline dark big" href="login.html">Log in</a>
+      </div>
     </div>
+    <div class="hero-art page-hero-art" aria-hidden="true"><div class="face">🔍</div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
   </div>
 </section>
 <section class="finder">
+  <h2>Popular destinations</h2>
   <div class="grid">
-    <article><div class="icon-chip">🐷</div><h3>Savings</h3><p>High-interest, no fees.</p><a href="savings.html">Learn more ›</a></article>
-    <article><div class="icon-chip">📊</div><h3>Rates</h3><p>Today's parody rates.</p><a href="rates.html">See rates ›</a></article>
-    <article><div class="icon-chip">❓</div><h3>FAQs</h3><p>Answers, such as they are.</p><a href="faq.html">Read FAQs ›</a></article>
+    <article><div class="icon-chip" aria-hidden="true">🐷</div><h3>Savings</h3><p>High-interest, no fees.</p><a href="savings.html">Learn more ›</a></article>
+    <article><div class="icon-chip" aria-hidden="true">📊</div><h3>Rates</h3><p>Today's parody rates.</p><a href="rates.html">See rates ›</a></article>
+    <article><div class="icon-chip" aria-hidden="true">❓</div><h3>FAQs</h3><p>Answers, such as they are.</p><a href="faq.html">Read FAQs ›</a></article>
   </div>
+</section>
+<section class="band">
+  <h2>Questions? We have parody answers</h2>
+  <p class="muted">Q: Is any of this real? A: lol no. The rest is in the FAQs.</p>
+  <a class="text-link" href="faq.html">Read FAQs ›</a>
 </section>
 <footer class="site-footer">
   <nav class="footer-row">
@@ -72,8 +85,8 @@
     <a href="accessibility.html">Accessibility</a>
     <a href="adchoices.html">AdChoices</a>
   </nav>
-  <p class="small">Parody demo only — not Tangerine Bank. Real site: tangerine.ca · CDIC member info lives there too.</p>
+  <p class="small">Parody demo only — not Tangerine Bank. Real site: tangerine.ca · CDIC deposit insurance applies to real Tangerine accounts, not this parody; CDIC member info lives there too.</p>
 </footer>
-<div class="feedback">Feedback</div>
+<a class="feedback" href="faq.html">Feedback</a>
 </body>
 </html>
